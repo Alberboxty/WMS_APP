@@ -1,6 +1,13 @@
 import { useState, useEffect } from 'react'
 
-import type { Stock, CreateArticuloDTO, FormularioArticulo, ModoFormulario } from '@/types/inventory.types'
+import type { 
+    Stock, 
+    CreateArticuloDTO, 
+    FormularioArticulo, 
+    ModoFormulario, 
+    ModoImport,
+    ResultadoImportacion
+} from '@/types/inventory.types'
 
 import { 
     obtenerInventario,
@@ -8,6 +15,14 @@ import {
     actualizarArticulo,
     eliminarArticulo
 
+} from '@/services/inventory.service'
+
+import { generarExcel } from '@/services/excel.service'
+import { guardarArchivo } from '@/services/file.service'
+import { leerExcel } from '@/services/excel.service'
+
+import {
+    importarArticulos as importarArticulosAPI
 } from '@/services/inventory.service'
 
 const FORMULARIO_INICIAL: FormularioArticulo = {
@@ -24,6 +39,7 @@ export const useInventario = () => {
     const [inventario, setInventario] = useState<Stock[]>([])
     const [loading, setLoading] = useState<boolean>(true)
     const [error, setError] = useState<string | null>(null)
+    const [progresoImportacion, setProgresoImportacion] = useState(0)
     const cargarInventario = async () => {
         try {
             setLoading(true)
@@ -71,7 +87,6 @@ export const useInventario = () => {
         setIdSeleccionado(null)
         setErrorForm(null)
     }
-
 
     const abrirCrear = () => {
         resetFormulario()
@@ -155,6 +170,64 @@ export const useInventario = () => {
         }
     }
 
+    // ===== EXCEL =====
+    const [errorExcel, setErrorExcel] = useState<string | null>(null)
+    const [importando, setImportando] = useState(false)
+
+
+    const exportarExcel = async (articulos: Stock[]) => {
+        try {
+            setErrorExcel(null)
+            const fecha = new Date().toISOString().slice(0, 10)
+            await guardarArchivo(`inventario-${fecha}.xlsx`, generarExcel(articulos))
+        } catch (err) {
+            console.error(err)
+            setErrorExcel('No se pudo exportar el Excel')
+        }
+    }
+
+    const importarExcel = async (
+        archivo: File,
+        modo: ModoImport
+    ): Promise<ResultadoImportacion | null> => {
+
+        try {
+            setImportando(true)
+            setErrorExcel(null)
+            setProgresoImportacion(0)
+
+            const articulos = await leerExcel(archivo)
+
+            const resultado = await importarArticulosAPI(
+                articulos,
+                modo,
+                (procesados, total) => {
+                    setProgresoImportacion(
+                        Math.round((procesados / total) * 100)
+                    )
+                }
+            )
+
+            await cargarInventario()
+
+            return resultado
+
+        } catch (err) {
+            console.error(err)
+
+            setErrorExcel(
+                err instanceof Error
+                    ? err.message
+                    : 'No se pudo importar el Excel'
+            )
+
+            return null
+
+        } finally {
+            setImportando(false)
+        }
+    }
+
     return {
         inventario,
         loading,
@@ -170,6 +243,11 @@ export const useInventario = () => {
         abrirEditar,
         cerrarFormulario,
         enviarFormulario,
-        borrarArticulo
+        borrarArticulo,
+        exportarExcel,
+        errorExcel,
+        importarExcel,
+        importando,
+        progresoImportacion
     }
 }

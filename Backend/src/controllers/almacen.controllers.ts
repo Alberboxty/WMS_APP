@@ -5,7 +5,9 @@ import { DB_TABLE_STOCK } from "../config"
 import { Request, Response } from "express"
 import { TokenPayload } from '../models/usuarios.model'
 import { generarEtiqueta, eliminarEtiqueta } from '../middlewares/generarEtiqueta'
- 
+
+import type { ModoImport, ArticuloDTO } from '../types/inventory.types'
+
 // Los formatos (codigo, ubicacion, section, cantidad...) los valida express-validator.
 // Aquí solo se hace lo que depende de la base de datos.
  
@@ -58,7 +60,103 @@ const MSG_MEZCLA = (section: string | null) =>
     section === null
         ? 'Esa ubicación usa secciones: indica una'
         : 'Esa ubicación no tiene secciones'
- 
+
+class ErrorNegocio extends Error {
+    constructor(mensaje: string, public status = 409) {
+        super(mensaje)
+    }
+}
+
+export async function guardarArticulo(
+    dto: ArticuloDTO,
+    userId: number | null,
+    modo: ModoImport = 'sumar'
+): Promise<{ resultado: 'creado' | 'actualizado'; fila: RowDataPacket }> {
+
+    const {
+        ubicacion,
+        codigo,
+        cantidad = 0,
+        formato = null,
+        estado_etiqueta = false,
+    } = dto
+
+    const section = normalizarSection(dto.section)
+    let etiqueta: string | null = null
+
+    try {
+        const [existe] = await pool.query<RowDataPacket[]>(
+            `SELECT ${stockColumns[0]} FROM ${DB_TABLE_STOCK}
+             WHERE ${stockColumns[2]} = ?
+               AND ${stockColumns[1]} = ?
+               AND ${stockColumns[9]} <=> ?`,
+            [codigo, ubicacion, section]
+        )
+
+        const existente = existe[0]
+        if (existente) {
+            const nuevaCantidad = modo === 'sumar'
+                ? `${stockColumns[3]} + ?`
+                : `?`
+
+            await pool.query(
+                `UPDATE ${DB_TABLE_STOCK}
+                 SET ${stockColumns[3]} = ${nuevaCantidad}
+                 WHERE ${stockColumns[0]} = ?`,
+                [cantidad, existente.id]
+            )
+            const [rows] = await pool.query<RowDataPacket[]>(
+                `SELECT ${selectColumns} FROM ${DB_TABLE_STOCK} WHERE ${stockColumns[0]} = ?`,
+                [existente.id]
+            )
+            return { resultado: 'actualizado', fila: rows[0]! }
+        }
+
+        if (await mezclaSecciones(ubicacion, section)) {
+            throw new ErrorNegocio(MSG_MEZCLA(section))
+        }
+
+        etiqueta = await generarEtiqueta(codigo)
+
+        const [result] = await pool.query<ResultSetHeader>(
+            `INSERT INTO ${DB_TABLE_STOCK} (
+                ${stockColumns[1]}, ${stockColumns[2]}, ${stockColumns[3]},
+                ${stockColumns[4]}, ${stockColumns[5]}, ${stockColumns[6]},
+                ${stockColumns[7]}, ${stockColumns[9]}
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+            [ubicacion, codigo, cantidad, formato, etiqueta, estado_etiqueta, userId, section]
+        )
+
+        const [rows] = await pool.query<RowDataPacket[]>(
+            `SELECT ${selectColumns} FROM ${DB_TABLE_STOCK} WHERE ${stockColumns[0]} = ?`,
+            [result.insertId]
+        )
+        return { resultado: 'creado', fila: rows[0]! }
+
+    } catch (error: any) {
+        await eliminarEtiqueta(etiqueta)
+
+        if (error instanceof ErrorNegocio) throw error
+        if (error?.code === 'ER_DUP_ENTRY') {
+            throw new ErrorNegocio('Ya existe ese código en esa ubicación y sección')
+        }
+        throw error
+    }
+}
+
+export const validarFila = (dto: any): string | null => {
+    if (typeof dto?.codigo !== 'string' || !dto.codigo.trim()) {
+        return 'Código obligatorio'
+    }
+    if (typeof dto?.ubicacion !== 'string' || !dto.ubicacion.trim()) {
+        return 'Ubicación obligatoria'
+    }
+    if (dto.cantidad !== undefined && (!Number.isInteger(dto.cantidad) || dto.cantidad < 0)) {
+        return 'Cantidad inválida'
+    }
+    return null
+}
+
 export const obtenerInventario = async (_req: Request, res: Response) => {
     try {
         const [rows] = await pool.query<RowDataPacket[]>(
@@ -176,6 +274,51 @@ export const agregarArticulo = async (req: Request, res: Response) => {
         console.error(error)
         return res.status(500).json({ error: 'Error al agregar el artículo' })
     }
+}
+
+export const importarArticulos = async (req: Request, res: Response) => {
+    const { articulos, modo } = req.body
+    const user = (req as any).user as TokenPayload | undefined
+
+    // 1. Validar la petición completa
+    if (!Array.isArray(articulos) || articulos.length === 0 || articulos.length > 1000) {
+        return res.status(400).json({ error: 'Lista vacía o con más de 1000 filas' })
+    }
+    const modoFinal: ModoImport = modo === 'reemplazar' ? 'reemplazar' : 'sumar'
+
+    // 2. Resumen que se devolverá
+    const resultado = {
+        creados: 0,
+        actualizados: 0,
+        errores: [] as { fila: number; error: string }[],
+    }
+
+    // 3. Fila a fila, en orden
+    for (const [i, dto] of articulos.entries()) {
+        const fila = i + 2   // +1 por la cabecera, +1 porque Excel empieza en 1
+
+        const problema = validarFila(dto)
+        if (problema) {
+            resultado.errores.push({ fila, error: problema })
+            continue
+        }
+
+        try {
+            const r = await guardarArticulo(dto, user?.id ?? null, modoFinal)
+            if (r.resultado === 'creado') resultado.creados++
+            else resultado.actualizados++
+        } catch (error: any) {
+            if (error instanceof ErrorNegocio) {
+                resultado.errores.push({ fila, error: error.message })
+            } else {
+                console.error(error)
+                resultado.errores.push({ fila, error: 'Error interno' })
+            }
+        }
+    }
+
+    // 4. Una sola respuesta al final
+    return res.status(200).json(resultado)
 }
  
 export const actualizarArticulo = async (req: Request, res: Response) => {

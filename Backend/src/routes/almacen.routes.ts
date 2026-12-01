@@ -3,6 +3,7 @@ import {
     obtenerInventario,
     obtenerArticulo,
     agregarArticulo,
+    importarArticulos,
     actualizarArticulo,
     cambiarEstadoEtiqueta,
     eliminarArticulo,
@@ -17,6 +18,7 @@ const router = Router()
 router.get('/', obtenerInventario)
 router.get('/:id', obtenerArticulo)
 router.post('/', agregarArticulo)
+router.post('/importar', importarArticulos)
 router.put('/:id', actualizarArticulo)
 router.patch('/:id/etiqueta', cambiarEstadoEtiqueta)
 router.delete('/:id', eliminarArticulo)

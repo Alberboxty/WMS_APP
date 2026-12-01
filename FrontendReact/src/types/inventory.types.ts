@@ -44,3 +44,14 @@ export interface InventoryFormProps {
 }
 
 export type ModoFormulario = 'Crear' | 'Editar'
+
+export type ModoImport = 'sumar' | 'reemplazar'
+
+export interface ResultadoImportacion {
+    creados: number
+    actualizados: number
+    errores: {
+        fila: number
+        error: string
+    }[]
+}

@@ -1,14 +1,67 @@
 import '../assets/scss/sidebar.scss';
 import { Link } from 'react-router-dom'
 
-import { useEffect } from 'react'
+import { useEffect , useRef, useState } from 'react'
 
 import { useAuth } from '@/hooks/useAuth'
+
+import { useInventario } from '@/hooks/useInventory';
+
+import type { ModoImport } from '@/types/inventory.types'
 
 function Sidebar () {
     const { user, logout, obtenerPerfil  } = useAuth()
     
-    useEffect(() => { obtenerPerfil() }, [])
+   
+
+    const inputExcel = useRef<HTMLInputElement>(null)
+
+    const [modoImportacion, setModoImportacion] =
+        useState<ModoImport>('sumar')
+
+    const [resultadoImportacion, setResultadoImportacion] =
+        useState<string | null>(null)
+
+    const {
+        // ...lo que ya sacas...
+        inventario,
+        errorExcel,
+        exportarExcel,
+        importarExcel,
+        importando,
+        progresoImportacion
+    } = useInventario()
+
+     useEffect(() => { obtenerPerfil() }, [])
+
+    const seleccionarExcel = () => {
+        inputExcel.current?.click()
+    }
+
+    const manejarImportacion = async (
+        e: React.ChangeEvent<HTMLInputElement>
+    ) => {
+        const archivo = e.target.files?.[0]
+
+        if (!archivo) return
+
+        setResultadoImportacion(null)
+
+        const resultado = await importarExcel(
+            archivo,
+            modoImportacion
+        )
+
+        if (resultado) {
+            setResultadoImportacion(
+                `Importación completada: ${resultado.creados} creados, ${resultado.actualizados} actualizados y ${resultado.errores.length} errores.`
+            )
+        }
+
+        // Permite seleccionar nuevamente el mismo archivo
+        e.target.value = ''
+    }
+
 
     return (
         <aside>
@@ -16,6 +69,56 @@ function Sidebar () {
                 <ul className="nav-user">
                     <Link to="/inventario"><li><i className="pi pi-check-square"></i><p>Inventario</p></li></Link>
                     <Link to="/perfil"><li><i className="pi pi-user"></i><p>Mi cuenta</p></li></Link>
+                    <button type='button' onClick={() => exportarExcel(inventario)}>
+                        <i className='pi pi-file-excel'></i> <p>Exportar</p>
+                    </button>
+
+                    {/* Modo de importación */}
+                    <select
+                        value={modoImportacion}
+                        onChange={e =>
+                            setModoImportacion(e.target.value as ModoImport)
+                        }
+                        disabled={importando}
+                    >
+                        <option value="sumar">Sumar cantidades</option>
+                        <option value="reemplazar">Reemplazar cantidades</option>
+                    </select>
+
+                    {/* Input oculto */}
+                    <input
+                        ref={inputExcel}
+                        type="file"
+                        accept=".xlsx,.xls"
+                        hidden
+                        onChange={manejarImportacion}
+                    />
+
+                    {/* Botón importar */}
+                    <button
+                        type="button"
+                        onClick={seleccionarExcel}
+                        disabled={importando}
+                    >
+                        <i className="pi pi-file-import"></i>
+                        <p>{importando ? 'Importando...' : 'Importar Excel'}</p>
+                    </button>
+                    {importando && (
+                        <div className="import-progress">
+                            <p>Importando inventario...</p>
+
+                            <progress
+                                value={progresoImportacion}
+                                max={100}
+                            />
+
+                            <span>{progresoImportacion}%</span>
+                        </div>
+                    )}
+                    {errorExcel && <p role='alert'>{errorExcel}</p>}
+                    {resultadoImportacion && (
+                        <p role="status">{resultadoImportacion}</p>
+                    )}
                 </ul>
 
                 <ul className="nav-admin">
