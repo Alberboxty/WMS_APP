@@ -78,11 +78,12 @@ function Inventario () {
             
 
             <section className='filters'>
-                <button type='button' onClick={abrirCrear}> <i className='pi pi-file-plus'></i> <p>Añadir artículo</p></button>
+                
                 <InventoryFilters
                     busqueda={busqueda} 
                     onChange={setBusqueda}
                 />
+                <button type='button' onClick={abrirCrear}> <i className='pi pi-file-plus'></i></button>
             </section>
 
             

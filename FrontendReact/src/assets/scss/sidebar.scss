@@ -16,7 +16,117 @@ aside {
         padding: 20px 30px;
         border-radius: 10px;
         box-shadow: 0px 0px 10px $secondary-dark;
-        
+        .nav-user {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            a {
+                text-decoration: none;
+                li {
+                    display: flex;
+                    flex-direction: row;
+                    gap: 10px;
+                    padding: 8px 10px;
+                    justify-content: left;
+                    align-items: center;
+                    color: $secondary;
+                    background-color: transparent;
+                    border-radius: 10px;
+                    transition: all ease-in-out 0.2s;
+                    &:active{
+                        background-color: red;
+                        transition: all ease-in-out 0.2s;
+                    } 
+                    i {
+                        font-size: 1.5rem;
+                    }
+                }
+            }
+            .excelFunctions {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                .excelButtons {
+                    display: flex;
+                    flex-direction: row;
+                    gap: 5px;
+                    button {
+                        padding: 8px 10px;
+                        border: 0px solid black;
+                        background-color: transparent;
+                        color: $secondary;
+                        display: flex;
+                        flex-direction: row;
+                        align-items: center;
+                        gap: 10px;
+                        background-color: $pink;
+                        border-radius: 5px;
+                        color: $primary;
+                        &:active, &:hover {
+                            border-bottom: 2px $red solid
+                        }
+                        i {
+                            font-size: 1.5rem;
+                        }
+                    }
+                }
+                .functions {
+                    select {
+                        padding: 8px 10px;
+                        width: 100%;
+                    }
+                }
+
+                .mensajes {
+                    .import-progress {
+                        p, span{
+                            color: $secondary
+                        }
+                        .progress-bar{
+                            display: flex;
+                            flex-direction: row;
+                            gap: 10px;
+                            progress {
+                                
+                            }
+                        }
+                    }
+                    p {
+                        color: $secondary
+                    }
+                }
+
+            }
+        }
+
+        .nav-admin {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            a {
+                text-decoration: none;
+                li {
+                    display: flex;
+                    flex-direction: row;
+                    gap: 10px;
+                    padding: 8px 10px;
+                    justify-content: left;
+                    align-items: center;
+                    color: $secondary;
+                    background-color: transparent;
+                    border-radius: 10px;
+                    background-color: $secondary-dark;
+                    transition: all ease-in-out 0.2s;
+                    &:active{
+                        background-color: red;
+                        transition: all ease-in-out 0.2s;
+                    } 
+                    i {
+                        font-size: 1.5rem;
+                    }
+                }
+            }
+        }
     }
     .sidebar-user {
         display: flex;

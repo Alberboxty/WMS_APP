@@ -68,57 +68,77 @@ function Sidebar () {
             <nav>
                 <ul className="nav-user">
                     <Link to="/inventario"><li><i className="pi pi-check-square"></i><p>Inventario</p></li></Link>
-                    <Link to="/perfil"><li><i className="pi pi-user"></i><p>Mi cuenta</p></li></Link>
-                    <button type='button' onClick={() => exportarExcel(inventario)}>
-                        <i className='pi pi-file-excel'></i> <p>Exportar</p>
-                    </button>
+                    <div className='excelFunctions'>
 
-                    {/* Modo de importación */}
-                    <select
-                        value={modoImportacion}
-                        onChange={e =>
-                            setModoImportacion(e.target.value as ModoImport)
-                        }
-                        disabled={importando}
-                    >
-                        <option value="sumar">Sumar cantidades</option>
-                        <option value="reemplazar">Reemplazar cantidades</option>
-                    </select>
+                        <div className='excelButtons'>
+                            <button type='button' onClick={() => exportarExcel(inventario)}>
+                                <i className='pi pi-file-excel'></i> <p>Exportar</p>
+                            </button>
+                            {/* Botón importar */}
+                            <button
+                                type="button"
+                                onClick={seleccionarExcel}
+                                disabled={importando}
+                            >
+                                <i className="pi pi-file-import"></i>
+                                <p>{importando ? 'Importando...' : 'Importar Excel'}</p>
+                            </button>
 
-                    {/* Input oculto */}
-                    <input
-                        ref={inputExcel}
-                        type="file"
-                        accept=".xlsx,.xls"
-                        hidden
-                        onChange={manejarImportacion}
-                    />
+                        </div>
+                        
+                        <div className='functions'>
+                            {/* Modo de importación */}
+                            <select
+                                value={modoImportacion}
+                                onChange={e =>
+                                    setModoImportacion(e.target.value as ModoImport)
+                                }
+                                disabled={importando}
+                            >
+                                <option value="sumar">Sumar cantidades</option>
+                                <option value="reemplazar">Reemplazar cantidades</option>
+                            </select>
 
-                    {/* Botón importar */}
-                    <button
-                        type="button"
-                        onClick={seleccionarExcel}
-                        disabled={importando}
-                    >
-                        <i className="pi pi-file-import"></i>
-                        <p>{importando ? 'Importando...' : 'Importar Excel'}</p>
-                    </button>
-                    {importando && (
-                        <div className="import-progress">
-                            <p>Importando inventario...</p>
-
-                            <progress
-                                value={progresoImportacion}
-                                max={100}
+                            {/* Input oculto */}
+                            <input
+                                ref={inputExcel}
+                                type="file"
+                                accept=".xlsx,.xls"
+                                hidden
+                                onChange={manejarImportacion}
                             />
 
-                            <span>{progresoImportacion}%</span>
+                            
                         </div>
-                    )}
-                    {errorExcel && <p role='alert'>{errorExcel}</p>}
-                    {resultadoImportacion && (
-                        <p role="status">{resultadoImportacion}</p>
-                    )}
+
+                        <div className='mensajes'>
+                            {importando && ( 
+                                <div className="import-progress">
+                                    <p>Importando inventario...</p>
+                                    <div className='progress-bar'>
+                                        <progress
+                                            value={progresoImportacion}
+                                            max={100}
+                                        />
+
+                                        <span>{progresoImportacion}%</span>
+                                    </div>
+                                </div>
+                            )}
+                            {errorExcel && <p role='alert'>{errorExcel}</p>}
+                            {resultadoImportacion && (
+                                <p role="status">{resultadoImportacion}</p>
+                            )}
+                        </div>
+                        
+                        
+                    </div>
+                    
+
+                    
+
+                    
+                    
                 </ul>
 
                 <ul className="nav-admin">
@@ -128,11 +148,14 @@ function Sidebar () {
         
             <div className="sidebar-user">
                 <img src="" alt="avatar" />
-        
-                <div className="sidebar-user-info">
-                    <h2>{user?.username || 'Cargando...'}</h2>
-                    <p>{user?.email || 'Cargando...'}</p>
-                </div>
+                
+                <Link to="/perfil">
+                    <div className="sidebar-user-info">
+                        <h2>{user?.username || 'Cargando...'}</h2>
+                        <p>{user?.email || 'Cargando...'}</p>
+                    </div>
+                </Link>
+                
         
                 {user && <button 
                     className="sidebar-logout"

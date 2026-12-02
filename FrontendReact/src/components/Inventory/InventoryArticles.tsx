@@ -2,6 +2,8 @@ import '@/assets/scss/Inventory/inventoryArticles.scss'
 
 import type { Stock } from '@/types/inventory.types'
 
+import { formatDate } from '@/utils/formatDate'
+
 interface InventoryArticlesProps {
     inventario: Stock[]
     onEditar: (articulo: Stock) => void
@@ -26,7 +28,7 @@ const InventoryArticles = ({ inventario, onEditar, onBorrar }: InventoryArticles
                             <span>
                                 {articulo.estado_etiqueta ? 'Buen estado' : 'Mal estado'}
                             </span>
-                            <small>{articulo.created_at}</small>
+                            <small>{formatDate(articulo.created_at)}</small>
                         </div>
                         
                     

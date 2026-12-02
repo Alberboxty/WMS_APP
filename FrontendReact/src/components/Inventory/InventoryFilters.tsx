@@ -10,13 +10,15 @@ const InventoryFilters = ({ busqueda, onChange }: InventoryFiltersProps) => {
     return (
         <section className='inventoryFilters'>
             <i className='pi pi-barcode'></i>
-            <input
-                type='search'
-                value={busqueda}
-                onChange={e => onChange(e.target.value)}
-                placeholder='Código, ubicación, sección, formato, cantidad o estado'
-            />
-            <i className='pi pi-search'></i>
+            <div className='searchBar'>
+                <input
+                    type='search'
+                    value={busqueda}
+                    onChange={e => onChange(e.target.value)}
+                    placeholder='Código, ubicación, sección, formato, cantidad o estado'
+                />
+                <i className='pi pi-search'></i>
+            </div>
         </section>
     )
 }

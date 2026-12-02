@@ -9,7 +9,7 @@
     justify-content: center;
     article{
         background-color: $primary;
-        width: 200px;
+        width: 140px;
         padding: 20px 30px;
         border-radius: 20px 5px 20px 5px;
         display: flex;
@@ -24,7 +24,7 @@
         h2 {
             text-align: center;
             color: $secondary;
-            font-size: 1.6rem;
+            font-size: 1.2rem;
         }
 
         .ubicacion {
@@ -33,7 +33,7 @@
                 flex-direction: column;
                 align-items: center;
                 color: $secondary;
-                font-size: 1.1rem;
+                font-size: 1rem;
                 font-family: $font;
                 b {
                     font-weight: 800;
@@ -50,7 +50,7 @@
             flex-wrap: wrap;
             span {
                 color: $secondary;
-                font-size: 1.1rem;
+                font-size: 1rem;
                 font-family: $font;
             }
             small {
@@ -67,7 +67,7 @@
             width: 100%;
             i {
                 color: $secondary;
-                font-size: 1.5rem;
+                font-size: 1.2rem;
             }
         }
 
