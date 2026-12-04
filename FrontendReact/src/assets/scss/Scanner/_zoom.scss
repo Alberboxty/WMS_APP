@@ -1,0 +1,174 @@
+.barcode-scanner {
+
+    // CONFIGURACIÓN DEL ZOOM
+
+    --scanner-zoom-padding: 16px;
+    --scanner-zoom-gap: 12px;
+    --scanner-zoom-track-height: 8px;
+    --scanner-zoom-thumb-size: 28px;
+    --scanner-zoom-thumb-border: 3px;
+
+
+    // CONTENEDOR DEL ZOOM
+
+    .zoom {
+
+        box-sizing: border-box;
+
+        display: grid;
+
+        gap: var(--scanner-zoom-gap);
+        padding: var(--scanner-zoom-padding);
+
+        min-width: 0;
+
+        background: var(--scanner-surface);
+
+        border: 1px solid var(--scanner-line);
+        border-radius: var(--scanner-radius);
+
+
+        // CABECERA
+
+        &__head {
+
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            color: var(--scanner-ink);
+
+            font-weight: 600;
+        }
+
+
+        // VALOR ACTUAL DEL ZOOM
+
+        &__value {
+
+            padding: 2px 10px;
+
+            border-radius: 999px;
+
+            background: color-mix(
+                in srgb,
+                var(--scanner-accent) 10%,
+                transparent
+            );
+
+            color: var(--scanner-accent);
+
+            font-size: 0.85rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+
+        // MENSAJE INFORMATIVO
+
+        &__note {
+
+            margin: 0;
+
+            color: var(--scanner-muted);
+
+            font-size: 0.85rem;
+        }
+
+
+        // CONTROL DESLIZANTE
+
+        &__input {
+
+            box-sizing: border-box;
+
+            -webkit-appearance: none;
+            appearance: none;
+
+            width: 100%;
+            height: var(--scanner-zoom-track-height);
+
+            margin: 12px 0;
+            padding: 0;
+
+            border: none;
+            border-radius: 999px;
+
+            outline: none;
+
+            cursor: pointer;
+
+            background: linear-gradient(
+                to right,
+                var(--scanner-accent) var(--pct, 0%),
+                var(--scanner-line) var(--pct, 0%)
+            );
+
+
+            // CÍRCULO EN CHROME Y ANDROID WEBVIEW
+
+            &::-webkit-slider-thumb {
+
+                -webkit-appearance: none;
+                appearance: none;
+
+                box-sizing: border-box;
+
+                width: var(--scanner-zoom-thumb-size);
+                height: var(--scanner-zoom-thumb-size);
+
+                border-radius: 50%;
+
+                background: var(--scanner-surface);
+
+                border:
+                    var(--scanner-zoom-thumb-border)
+                    solid
+                    var(--scanner-accent);
+
+                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+            }
+
+
+            // CÍRCULO EN FIREFOX
+
+            &::-moz-range-thumb {
+
+                box-sizing: border-box;
+
+                width: var(--scanner-zoom-thumb-size);
+                height: var(--scanner-zoom-thumb-size);
+
+                border-radius: 50%;
+
+                background: var(--scanner-surface);
+
+                border:
+                    var(--scanner-zoom-thumb-border)
+                    solid
+                    var(--scanner-accent);
+
+                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+            }
+
+
+            // ACCESIBILIDAD
+
+            &:focus-visible {
+
+                outline: 3px solid var(--scanner-accent);
+                outline-offset: 6px;
+            }
+
+
+            // ZOOM NO DISPONIBLE
+
+            &:disabled {
+
+                opacity: 0.45;
+
+                cursor: not-allowed;
+            }
+        }
+    }
+}

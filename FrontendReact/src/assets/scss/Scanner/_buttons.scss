@@ -1,0 +1,151 @@
+.barcode-scanner {
+
+    // CONFIGURACIÓN PERSONALIZABLE
+
+    --scanner-button-radius: 12px;
+    --scanner-button-height: 48px;
+    --scanner-button-padding: 12px 20px;
+    --scanner-button-font-size: 0.95rem;
+    --scanner-button-font-weight: 600;
+
+
+    // BOTÓN GENERAL
+
+    .btn {
+
+        box-sizing: border-box;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        gap: 8px;
+
+        min-height: var(--scanner-button-height);
+        padding: var(--scanner-button-padding);
+
+        background: var(--scanner-accent);
+        color: var(--scanner-surface);
+
+        border: 1px solid transparent;
+        border-radius: var(--scanner-button-radius);
+
+        font-family: inherit;
+        font-size: var(--scanner-button-font-size);
+        font-weight: var(--scanner-button-font-weight);
+
+        cursor: pointer;
+        touch-action: manipulation;
+
+        transition:
+            background 0.2s ease,
+            opacity 0.2s ease,
+            transform 0.15s ease;
+
+
+        &:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+
+        &:focus-visible {
+            outline: 3px solid var(--scanner-accent);
+            outline-offset: 3px;
+        }
+
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+
+        // BOTÓN SECUNDARIO
+
+        &--secondary {
+
+            background: var(--scanner-surface);
+            color: var(--scanner-ink);
+
+            border-color: var(--scanner-line);
+        }
+
+
+        // BOTÓN CERRAR ESCÁNER
+
+        &--danger {
+
+            background: var(--scanner-danger);
+            color: var(--scanner-surface);
+        }
+
+
+        // BOTÓN LINTERNA
+
+        &--torch {
+
+            width: 100%;
+
+            background: var(--scanner-surface);
+            color: var(--scanner-ink);
+
+            border-color: var(--scanner-line);
+        }
+
+
+        // BOTÓN ACTIVO
+
+        &--active {
+
+            background: var(--scanner-accent);
+            color: var(--scanner-surface);
+
+            border-color: var(--scanner-accent);
+        }
+    }
+
+
+    // LINTERNA
+
+    .torch {
+
+        box-sizing: border-box;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 100%;
+
+        min-height: var(--scanner-button-height);
+        padding: 12px 16px;
+
+        background: var(--scanner-surface);
+        color: var(--scanner-ink);
+
+        border: 1px solid var(--scanner-line);
+        border-radius: var(--scanner-radius);
+
+        font-family: inherit;
+        font-weight: var(--scanner-button-font-weight);
+
+        cursor: pointer;
+        touch-action: manipulation;
+
+
+        &--active {
+
+            background: var(--scanner-accent);
+            color: var(--scanner-surface);
+
+            border-color: var(--scanner-accent);
+        }
+
+
+        &:disabled {
+
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+}

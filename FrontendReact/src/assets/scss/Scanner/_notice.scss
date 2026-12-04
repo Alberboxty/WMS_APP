@@ -1,0 +1,43 @@
+.barcode-scanner {
+
+    --scanner-notice-padding: 12px;
+    --scanner-notice-gap: 10px;
+
+    .notice {
+
+        box-sizing: border-box;
+
+        display: grid;
+
+        gap: var(--scanner-notice-gap);
+        padding: var(--scanner-notice-padding);
+
+        background: var(--scanner-surface);
+        color: var(--scanner-ink);
+
+        border: 1px solid var(--scanner-line);
+        border-radius: var(--scanner-radius);
+
+        font-size: 0.9rem;
+        line-height: 1.5;
+
+        overflow-wrap: anywhere;
+
+        p {
+            margin: 0;
+        }
+
+        &--error {
+
+            background: color-mix(
+                in srgb,
+                var(--scanner-danger) 10%,
+                var(--scanner-surface)
+            );
+
+            color: var(--scanner-danger);
+
+            border-color: var(--scanner-danger);
+        }
+    }
+}

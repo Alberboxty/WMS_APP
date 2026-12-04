@@ -1,0 +1,27 @@
+.barcode-scanner--mock {
+    // SIMULAR EL FONDO DE LA CÁMARA
+    .scanner--active {
+        background-color: #303030;
+        background-image: repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 5px,
+            rgba(255, 255, 255, 0.04) 5px,
+            rgba(255, 255, 255, 0.04) 6px
+        );
+    }
+
+    // CONTROLES DE DESARROLLO
+
+    .scanner-mock-controls {
+        display: grid;
+        gap: 8px;
+        padding: 10px;
+        border: 1px dashed var(--scanner-line);
+        border-radius: var(--scanner-radius);
+
+        > .btn {
+            width: 100%;
+        }
+    }
+}

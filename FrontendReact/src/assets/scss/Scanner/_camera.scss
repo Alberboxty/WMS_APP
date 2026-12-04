@@ -1,0 +1,75 @@
+html.escaneando {
+    // PERMITIR VER LA CAPA NATIVA
+    background: transparent !important;
+    body {
+        background: transparent !important;
+    }
+
+    // CONSERVAR EL FONDO DE LA APLICACIÓN
+
+    #root {
+        min-height: 100dvh;
+        background-color: white;
+    }
+
+    // VISOR TRANSPARENTE
+
+    .scanner--active {
+        background: transparent !important;
+    }
+
+    // MÁSCARA DE LA CÁMARA
+
+    &.camera-mask-active {
+        #root {
+            mask-image:
+                linear-gradient(#fff, #fff),
+                linear-gradient(#fff, #fff);
+            mask-size:
+                100% 100%,
+                var(--camera-width) var(--camera-height);
+
+            mask-position:
+                0 0,
+                var(--camera-x) var(--camera-y);
+
+            mask-repeat: no-repeat;
+            mask-composite: exclude;
+        }
+
+
+        // GUÍA DEL ESCÁNER
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: calc(var(--camera-screen-y) + 20px);
+            left: calc(var(--camera-screen-x) + 20px);
+            width: calc(var(--camera-width) - 40px);
+            height: calc(var(--camera-height) - 40px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            pointer-events: none;
+            z-index: 99999;
+        }
+
+        // LÍNEA DE ESCANEO
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: calc(
+                var(--camera-screen-y) +
+                var(--camera-height) / 2
+            );
+
+            left: calc(var(--camera-screen-x) + 20px);
+            width: calc(var(--camera-width) - 40px);
+            height: 2px;
+            background-color: #ed3c3c;
+            box-shadow: 0 0 12px #ed3c3c;
+            pointer-events: none;
+            z-index: 99999;
+        }
+    }
+}

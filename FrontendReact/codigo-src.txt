@@ -1,0 +1,6801 @@
+﻿
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\App.tsx
+==================================================
+
+// import { useState } from 'react'
+import { Outlet, useMatches } from 'react-router-dom'
+import { AuthProvider } from '@/context/AuthProvider'
+import Header from '@/components/Header'
+// import '@/assets/scss/body.scss'
+import 'primeicons/primeicons.css'
+
+//Crea el tipo para ocultar el header
+type RouteHandle = { hideHeader?: boolean }
+
+export default function App() {
+  //crea el match para ocultar el header
+  const matches = useMatches()
+  const hideHeader = matches.some(
+    (m) => (m.handle as RouteHandle | undefined)?.hideHeader,
+  )
+  return (
+    <>
+      <AuthProvider>
+        {/* usa el match para definir si se oculta o no en rutas */}
+        {!hideHeader && <Header />}
+        <Outlet />
+      </AuthProvider>
+    </>
+  )
+}
+
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\main.tsx
+==================================================
+
+import './assets/scss/body.scss'
+
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { RouterProvider } from 'react-router-dom'
+import { router } from '@/routes'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <RouterProvider router={router} />
+  </StrictMode>,
+)
+
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\assets\scss\body.scss
+==================================================
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\assets\scss\header.scss
+==================================================
+
+@use 'variables' as *;
+
+header {
+    width: 100%;
+    position: relative;
+    z-index: 1;
+
+    .inicio {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 5px;
+        color: $secondary;
+        width: 100%;
+        background-color: $primary;
+        padding: 10px 50px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        box-shadow: 0px 0px 10px $red;
+
+        a {
+            text-decoration: none;
+            color: white;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 10px;
+            .logo {
+                height: 65px;
+                width: 65px;
+                background-color: red;
+            }
+
+            h1 {
+                font-size: 2rem; 
+            } 
+        }
+
+        .pi-bars, .pi-chevron-up{
+            font-size: 2.5rem;
+        }
+    }
+
+    .menu {
+        width: 100%;
+        .sidebar {
+            position: fixed;
+            top: 95px;
+            left: -300px;
+            list-style: none;
+            transition: all ease-in-out 0.5s;
+            z-index: 99;
+            
+            height: calc(100vh - 105px);
+            width: 280px;
+            
+
+            &.active {
+                left: 5px;
+                transition: all ease-in 0.5s;
+            }
+        }
+    }
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\assets\scss\sidebar.scss
+==================================================
+
+@use 'variables' as *;
+
+aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    height: 100%;
+    nav {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        height: 100%;
+        justify-content: space-between;
+        background-color: $primary;
+        padding: 20px 30px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px $secondary-dark;
+        .nav-user {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            a {
+                text-decoration: none;
+                li {
+                    display: flex;
+                    flex-direction: row;
+                    gap: 10px;
+                    padding: 8px 10px;
+                    justify-content: left;
+                    align-items: center;
+                    color: $secondary;
+                    background-color: transparent;
+                    border-radius: 10px;
+                    transition: all ease-in-out 0.2s;
+                    &:active{
+                        background-color: red;
+                        transition: all ease-in-out 0.2s;
+                    } 
+                    i {
+                        font-size: 1.5rem;
+                    }
+                }
+            }
+            .excelFunctions {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                .excelButtons {
+                    display: flex;
+                    flex-direction: row;
+                    gap: 5px;
+                    button {
+                        padding: 8px 10px;
+                        border: 0px solid black;
+                        background-color: transparent;
+                        color: $secondary;
+                        display: flex;
+                        flex-direction: row;
+                        align-items: center;
+                        gap: 10px;
+                        background-color: $pink;
+                        border-radius: 5px;
+                        color: $primary;
+                        &:active, &:hover {
+                            border-bottom: 2px $red solid
+                        }
+                        i {
+                            font-size: 1.5rem;
+                        }
+                    }
+                }
+                .functions {
+                    select {
+                        padding: 8px 10px;
+                        width: 100%;
+                    }
+                }
+
+                .mensajes {
+                    .import-progress {
+                        p, span{
+                            color: $secondary
+                        }
+                        .progress-bar{
+                            display: flex;
+                            flex-direction: row;
+                            gap: 10px;
+                            progress {
+                                
+                            }
+                        }
+                    }
+                    p {
+                        color: $secondary
+                    }
+                }
+
+            }
+        }
+
+        .nav-admin {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            a {
+                text-decoration: none;
+                li {
+                    display: flex;
+                    flex-direction: row;
+                    gap: 10px;
+                    padding: 8px 10px;
+                    justify-content: left;
+                    align-items: center;
+                    color: $secondary;
+                    background-color: transparent;
+                    border-radius: 10px;
+                    background-color: $secondary-dark;
+                    transition: all ease-in-out 0.2s;
+                    &:active{
+                        background-color: red;
+                        transition: all ease-in-out 0.2s;
+                    } 
+                    i {
+                        font-size: 1.5rem;
+                    }
+                }
+            }
+        }
+    }
+    .sidebar-user {
+        display: flex;
+        flex-direction: row;
+        padding: 10px 10px;
+        gap: 10px;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+        background-color: $secondary-dark;
+        box-shadow: 0px 0px 10px $primary;
+        img {
+            width: 60px;
+            height: 60px;
+            border-radius: 5px;
+            background-color: red;
+        } 
+        .sidebar-user-info {
+            h2 {
+                color: $secondary;
+                font-size: 1.5rem;
+            }
+            p {
+                color: $secondary;
+                font-size: 1rem;
+            }
+        }
+
+        .sidebar-logout {
+            padding: 8px 8px;
+            border: 0px solid black;
+            
+            
+
+            color: $primary;
+            background-color: $pink;
+            box-shadow: 0px 0px 3px $red;
+            border-radius: 5px;
+            
+            
+            transition: all ease-in-out 0.3s;
+            
+            
+            
+            &:hover {            
+                color: $secondary;
+                border-radius: 50px;
+                background-color: $red;
+                box-shadow: 0px 0px 5px $pink;
+                transition: all ease-in-out 0.3s;
+            }
+        }
+    }
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\assets\scss\_variables.scss
+==================================================
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+// Variables noche
+// $primary: #181213;
+// $primary-dark: #000000;
+// $secondary: #1B1213;
+// $secondary-soft: #4A4A4A;
+// $red: #A3001E;
+// $pink: #FF8DA1;
+// $text: #FFE6EA;
+
+// Variables dÃ­a
+$primary: #181213;
+$secondary: #FFE6EA;
+$secondary-dark: #4A4A4A;
+$red: #A3001E;
+$pink: #FF8DA1;
+
+$green: rgb(101, 221, 123);
+$text: #000000;
+
+$font: "Nunito", sans-serif;
+$font-serif: "Times New Roman", Times, serif;
+
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\assets\scss\auth\loginregister.scss
+==================================================
+
+@use '../variables' as *;
+
+.auth {
+    background-color: rgb(0, 255, 255);
+    // transform: rotateY(180deg);
+
+    .login {
+        background-color: pink;
+        z-index: 999;
+        padding: 30px 40px;
+        width: 300px;
+        // transform: rotateY(180deg);
+        transform-style: preserve-3d;
+        transition: transform 0.6s;
+        
+
+              
+    }
+
+    .login.active {
+        display: none;
+    }
+
+
+    .Registro {
+        // transform: rotateY(180deg);
+        // transform-style: preserve-3d;
+        transition: transform 0.6s;
+        background-color: greenyellow;
+        z-index: 999;
+        padding: 30px 40px;
+        width: 300px;
+    }
+
+    .Registro.active{
+        display: none;
+    }
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\assets\scss\auth\profile.scss
+==================================================
+
+.main-Profile {
+    margin-top: 100px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    .dashboard{
+        background-color: rgb(251, 128, 128);
+        width: 300px;
+    }
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\assets\scss\home\homeview.scss
+==================================================
+
+.main-HomeView {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 80px);
+    width: 100%;
+    gap: 20px;
+    .LineaSeparadora {
+        background-color: black;
+        width: 1px;
+        height: 800px;
+    }
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\assets\scss\Inventory\inventory.scss
+==================================================
+
+@use '../variables' as *;
+
+.inventory-page {
+    margin-top: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+
+    .Titulo {
+        width: 100%;
+        text-align: center;
+        h1 {
+            color: $primary;
+            font-size: 1.6rem;
+        }
+    }
+
+    .filters {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        justify-content: center;
+        button {
+            padding: 10px 10px;
+            background-color: $green;
+            border: 0px solid black;
+            border-radius: 10px;
+            border-bottom: 3px solid $red;
+            transition: all ease-in-out 0.3s;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0px 0px 5px $primary;
+            &:hover {
+                border-bottom: 1px solid $red;
+                transition: all ease-in-out 0.3s;
+            }
+
+            i {
+                font-size: 1.2rem;
+            }
+            p {
+                font-size: 1rem;
+            }
+        }
+    }
+
+    .dataStorage {
+        article {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            p {
+                padding: 10px 20px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                background-color: $pink;
+                box-shadow: 0px 0px 5px $primary;
+                border-radius: 50px;
+                text-align: center;
+                font-family: $font;
+                color: $primary;
+                font-weight: 800;
+                span {
+                    font-weight: 400;
+                }
+            }
+        }
+    }
+
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\assets\scss\Inventory\inventoryArticles.scss
+==================================================
+
+@use '../variables' as *;
+
+.inventoryArticles {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    justify-content: center;
+    article{
+        background-color: $primary;
+        width: 140px;
+        padding: 20px 30px;
+        border-radius: 20px 5px 20px 5px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        box-shadow: 0px 0px 8px $red;
+
+        hr {
+            border: 1px solid $pink
+        }
+
+        h2 {
+            text-align: center;
+            color: $secondary;
+            font-size: 1.2rem;
+        }
+
+        .ubicacion {
+            p {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                color: $secondary;
+                font-size: 1rem;
+                font-family: $font;
+                b {
+                    font-weight: 800;
+                    color: $pink;
+                }
+            }
+
+        }
+
+        .footer {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            flex-wrap: wrap;
+            span {
+                color: $secondary;
+                font-size: 1rem;
+                font-family: $font;
+            }
+            small {
+                color: $secondary;
+                font-size: 0.7rem;
+                font-family: $font;
+            }
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            width: 100%;
+            i {
+                color: $secondary;
+                font-size: 1.2rem;
+            }
+        }
+
+    }
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\assets\scss\Inventory\inventoryFilters.scss
+==================================================
+
+@use '../variables' as *;
+
+.inventoryFilters {
+    background-color: $secondary-dark;
+    padding: 10px 10px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    border-radius: 50px;
+    box-shadow: 0px 0px 5px $pink;
+    
+    i {
+        color: white;
+        font-size: 2rem;
+        text-shadow: 0px 0px 5px $red;
+    }
+
+    .pi-barcode {
+        background-color: $pink;
+        padding: 6px;
+        border-radius: 50px;
+        text-shadow: 0px 0px 8px $primary;
+    }
+
+    .searchBar {
+        display: flex;
+        flex-direction: row;
+        padding: 8px 12px;
+        background-color: white;
+        border-radius: 50px;
+        gap: 5px;
+        i {
+            color: $primary;
+            font-size: 2rem;
+            text-shadow: 0px 0px 5px $red;
+        }
+
+        input {
+            border: 0px solid white;
+            border-radius: 50px;
+            padding: 8px 12px;
+            
+        }
+
+    }
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\assets\scss\Inventory\InventoryForm.scss
+==================================================
+
+.inventoryFormSection{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.349);
+    height: 100%;
+    width: 100%;
+    z-index: 9999;
+    .inventoryForm{
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 300px;
+        form {
+            background-color: rgb(0, 0, 0);
+            border-radius: 20px;
+            box-shadow: 0px 0px 5px red;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 30px 30px;
+            .closeIcon{
+                display: flex;
+                flex-direction: row;
+                justify-content: end;
+                width: 100%;
+                i {
+                    color: white;
+                    font-size: 2rem;
+                }
+            }
+
+            h2 {
+                color: white;
+                font-size: 1.7rem;
+            }
+        
+            label {
+                display: flex;
+                flex-direction: column;
+                color: white;
+                gap: 5px;
+                input {
+                    border: 0 solid black;
+                    padding: 8px 12px;
+                    border-radius: 5px;
+                }
+
+                .estadoEtiqueta {
+                    width: 100%;
+                    display: flex;
+                    flex-direction: row;
+                    gap: 5px;
+                    justify-content: center;
+                    p {
+                        color: white;
+                    }
+                }
+
+                
+
+            }
+            button {
+                border: 0 solid black;
+                padding: 8px 12px;
+                border-radius: 5px;
+                background-color: rgb(237, 60, 60);
+            }
+        }
+    }
+}
+
+
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\assets\scss\Scanner\BarcodeScanner.scss
+==================================================
+
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\assets\scss\Scanner\_buttons.scss
+==================================================
+
+.barcode-scanner {
+
+    // CONFIGURACIÃ“N PERSONALIZABLE
+
+    --scanner-button-radius: 12px;
+    --scanner-button-height: 48px;
+    --scanner-button-padding: 12px 20px;
+    --scanner-button-font-size: 0.95rem;
+    --scanner-button-font-weight: 600;
+
+
+    // BOTÃ“N GENERAL
+
+    .btn {
+
+        box-sizing: border-box;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        gap: 8px;
+
+        min-height: var(--scanner-button-height);
+        padding: var(--scanner-button-padding);
+
+        background: var(--scanner-accent);
+        color: var(--scanner-surface);
+
+        border: 1px solid transparent;
+        border-radius: var(--scanner-button-radius);
+
+        font-family: inherit;
+        font-size: var(--scanner-button-font-size);
+        font-weight: var(--scanner-button-font-weight);
+
+        cursor: pointer;
+        touch-action: manipulation;
+
+        transition:
+            background 0.2s ease,
+            opacity 0.2s ease,
+            transform 0.15s ease;
+
+
+        &:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+
+        &:focus-visible {
+            outline: 3px solid var(--scanner-accent);
+            outline-offset: 3px;
+        }
+
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+
+        // BOTÃ“N SECUNDARIO
+
+        &--secondary {
+
+            background: var(--scanner-surface);
+            color: var(--scanner-ink);
+
+            border-color: var(--scanner-line);
+        }
+
+
+        // BOTÃ“N CERRAR ESCÃNER
+
+        &--danger {
+
+            background: var(--scanner-danger);
+            color: var(--scanner-surface);
+        }
+
+
+        // BOTÃ“N LINTERNA
+
+        &--torch {
+
+            width: 100%;
+
+            background: var(--scanner-surface);
+            color: var(--scanner-ink);
+
+            border-color: var(--scanner-line);
+        }
+
+
+        // BOTÃ“N ACTIVO
+
+        &--active {
+
+            background: var(--scanner-accent);
+            color: var(--scanner-surface);
+
+            border-color: var(--scanner-accent);
+        }
+    }
+
+
+    // LINTERNA
+
+    .torch {
+
+        box-sizing: border-box;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 100%;
+
+        min-height: var(--scanner-button-height);
+        padding: 12px 16px;
+
+        background: var(--scanner-surface);
+        color: var(--scanner-ink);
+
+        border: 1px solid var(--scanner-line);
+        border-radius: var(--scanner-radius);
+
+        font-family: inherit;
+        font-weight: var(--scanner-button-font-weight);
+
+        cursor: pointer;
+        touch-action: manipulation;
+
+
+        &--active {
+
+            background: var(--scanner-accent);
+            color: var(--scanner-surface);
+
+            border-color: var(--scanner-accent);
+        }
+
+
+        &:disabled {
+
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\assets\scss\Scanner\_scanner.scss
+==================================================
+
+@use "./variables" as *;
+
+.barcode-scanner {
+
+    // Valores predeterminados personalizables
+    --scanner-accent: #{$accent};
+    --scanner-surface: #{$surface};
+    --scanner-line: #{$line};
+    --scanner-muted: #{$muted};
+    --scanner-ink: #{$ink};
+    --scanner-danger: #{$danger};
+    --scanner-radius: #{$radius};
+    --scanner-ratio: 16 / 9;
+    --scanner-gap: 16px;
+
+    display: grid;
+    gap: var(--scanner-gap);
+
+    width: 100%;
+    min-width: 0;
+
+    color: var(--scanner-ink);
+
+    .scanner {
+
+        position: relative;
+
+        box-sizing: border-box;
+
+        width: 100%;
+        aspect-ratio: var(--scanner-ratio);
+
+        min-height: 0;
+
+        overflow: hidden;
+
+        border-radius: var(--scanner-radius);
+        border: 2px solid var(--scanner-line);
+
+        background: var(--scanner-surface);
+
+        &--active {
+
+            background: transparent;
+
+            border-color: rgba(255, 255, 255, 0.8);
+
+            &::before {
+
+                content: "";
+
+                position: absolute;
+                inset: 20px;
+
+                border: 2px solid rgba(255, 255, 255, 0.8);
+                border-radius: 12px;
+
+                pointer-events: none;
+            }
+
+            &::after {
+
+                content: "";
+
+                position: absolute;
+
+                top: 50%;
+                left: 20px;
+                right: 20px;
+
+                height: 2px;
+
+                background: var(--scanner-accent);
+
+                box-shadow: 0 0 12px var(--scanner-accent);
+
+                pointer-events: none;
+            }
+        }
+
+        &--inactive {
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background: var(--scanner-surface);
+
+            border: 2px dashed var(--scanner-line);
+
+            color: var(--scanner-muted);
+
+            p {
+                margin: 0;
+                padding: 16px;
+
+                text-align: center;
+                font-size: 0.95rem;
+            }
+        }
+    }
+
+    .scanner-actions {
+
+        display: flex;
+        gap: 12px;
+
+        .btn {
+            width: 100%;
+        }
+    }
+
+    .scanner-controls {
+
+        display: grid;
+        gap: 12px;
+    }
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\assets\scss\Scanner\_variables.scss
+==================================================
+
+$bg: #eef1f4;
+$surface: #ffffff;
+$ink: #14202b;
+$muted: #5b6875;
+$line: #d3dae1;
+$accent: #0b5cff;
+$danger: #b3261e;
+$radius: 16px;
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\assets\scss\Scanner\_zoom.scss
+==================================================
+
+.barcode-scanner {
+
+    // CONFIGURACIÃ“N DEL ZOOM
+
+    --scanner-zoom-padding: 16px;
+    --scanner-zoom-gap: 12px;
+    --scanner-zoom-track-height: 8px;
+    --scanner-zoom-thumb-size: 28px;
+    --scanner-zoom-thumb-border: 3px;
+
+
+    // CONTENEDOR DEL ZOOM
+
+    .zoom {
+
+        box-sizing: border-box;
+
+        display: grid;
+
+        gap: var(--scanner-zoom-gap);
+        padding: var(--scanner-zoom-padding);
+
+        min-width: 0;
+
+        background: var(--scanner-surface);
+
+        border: 1px solid var(--scanner-line);
+        border-radius: var(--scanner-radius);
+
+
+        // CABECERA
+
+        &__head {
+
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            color: var(--scanner-ink);
+
+            font-weight: 600;
+        }
+
+
+        // VALOR ACTUAL DEL ZOOM
+
+        &__value {
+
+            padding: 2px 10px;
+
+            border-radius: 999px;
+
+            background: color-mix(
+                in srgb,
+                var(--scanner-accent) 10%,
+                transparent
+            );
+
+            color: var(--scanner-accent);
+
+            font-size: 0.85rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+
+        // MENSAJE INFORMATIVO
+
+        &__note {
+
+            margin: 0;
+
+            color: var(--scanner-muted);
+
+            font-size: 0.85rem;
+        }
+
+
+        // CONTROL DESLIZANTE
+
+        &__input {
+
+            box-sizing: border-box;
+
+            -webkit-appearance: none;
+            appearance: none;
+
+            width: 100%;
+            height: var(--scanner-zoom-track-height);
+
+            margin: 12px 0;
+            padding: 0;
+
+            border: none;
+            border-radius: 999px;
+
+            outline: none;
+
+            cursor: pointer;
+
+            background: linear-gradient(
+                to right,
+                var(--scanner-accent) var(--pct, 0%),
+                var(--scanner-line) var(--pct, 0%)
+            );
+
+
+            // CÃRCULO EN CHROME Y ANDROID WEBVIEW
+
+            &::-webkit-slider-thumb {
+
+                -webkit-appearance: none;
+                appearance: none;
+
+                box-sizing: border-box;
+
+                width: var(--scanner-zoom-thumb-size);
+                height: var(--scanner-zoom-thumb-size);
+
+                border-radius: 50%;
+
+                background: var(--scanner-surface);
+
+                border:
+                    var(--scanner-zoom-thumb-border)
+                    solid
+                    var(--scanner-accent);
+
+                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+            }
+
+
+            // CÃRCULO EN FIREFOX
+
+            &::-moz-range-thumb {
+
+                box-sizing: border-box;
+
+                width: var(--scanner-zoom-thumb-size);
+                height: var(--scanner-zoom-thumb-size);
+
+                border-radius: 50%;
+
+                background: var(--scanner-surface);
+
+                border:
+                    var(--scanner-zoom-thumb-border)
+                    solid
+                    var(--scanner-accent);
+
+                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+            }
+
+
+            // ACCESIBILIDAD
+
+            &:focus-visible {
+
+                outline: 3px solid var(--scanner-accent);
+                outline-offset: 6px;
+            }
+
+
+            // ZOOM NO DISPONIBLE
+
+            &:disabled {
+
+                opacity: 0.45;
+
+                cursor: not-allowed;
+            }
+        }
+    }
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\components\Header.tsx
+==================================================
+
+import '../assets/scss/header.scss'
+
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+
+import Sidebar from './Sidebar'
+
+export default function Header() {
+    const [menuActive, setMenuActive] = useState(false)
+
+    const toggleMenu = () => {
+        setMenuActive(!menuActive);
+    };
+
+    return (
+        <header>
+            <article className="inicio">
+                <Link to="/">
+                    <img className="logo" src="" alt="Logo" />
+                    <h1>WMS</h1>
+                </Link>
+                
+                {menuActive ? (<i className="pi pi-chevron-up" onClick={toggleMenu}/>) : (<i className="pi pi-bars" onClick={toggleMenu}/>)}
+            </article>
+            <article className='menu'>
+                <div className={`sidebar ${menuActive ? 'active' : ''}`}>
+                    <Sidebar/>
+                </div>
+                
+            </article>
+            {/* <nav>
+                <ul className={`menu ${menuActive ? 'active' : ''}`}>
+                    <li>lista1</li>
+                    <li>lista1</li>
+                    <li>lista1</li>
+                </ul>
+            </nav> */}
+        </header>
+    )
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\components\Sidebar.tsx
+==================================================
+
+import '../assets/scss/sidebar.scss';
+import { Link } from 'react-router-dom'
+
+import { useEffect , useRef, useState } from 'react'
+
+import { useAuth } from '@/hooks/useAuth'
+
+import { useInventario } from '@/hooks/useInventory';
+
+import type { ModoImport } from '@/types/inventory.types'
+
+function Sidebar () {
+    const { user, logout, obtenerPerfil  } = useAuth()
+    
+   
+
+    const inputExcel = useRef<HTMLInputElement>(null)
+
+    const [modoImportacion, setModoImportacion] =
+        useState<ModoImport>('sumar')
+
+    const [resultadoImportacion, setResultadoImportacion] =
+        useState<string | null>(null)
+
+    const {
+        // ...lo que ya sacas...
+        inventario,
+        errorExcel,
+        exportarExcel,
+        importarExcel,
+        importando,
+        progresoImportacion
+    } = useInventario()
+
+     useEffect(() => { obtenerPerfil() }, [])
+
+    const seleccionarExcel = () => {
+        inputExcel.current?.click()
+    }
+
+    const manejarImportacion = async (
+        e: React.ChangeEvent<HTMLInputElement>
+    ) => {
+        const archivo = e.target.files?.[0]
+
+        if (!archivo) return
+
+        setResultadoImportacion(null)
+
+        const resultado = await importarExcel(
+            archivo,
+            modoImportacion
+        )
+
+        if (resultado) {
+            setResultadoImportacion(
+                `ImportaciÃ³n completada: ${resultado.creados} creados, ${resultado.actualizados} actualizados y ${resultado.errores.length} errores.`
+            )
+        }
+
+        // Permite seleccionar nuevamente el mismo archivo
+        e.target.value = ''
+    }
+
+
+    return (
+        <aside>
+            <nav>
+                <ul className="nav-user">
+                    <Link to="/inventario"><li><i className="pi pi-check-square"></i><p>Inventario</p></li></Link>
+                    <div className='excelFunctions'>
+
+                        <div className='excelButtons'>
+                            <button type='button' onClick={() => exportarExcel(inventario)}>
+                                <i className='pi pi-file-excel'></i> <p>Exportar</p>
+                            </button>
+                            {/* BotÃ³n importar */}
+                            <button
+                                type="button"
+                                onClick={seleccionarExcel}
+                                disabled={importando}
+                            >
+                                <i className="pi pi-file-import"></i>
+                                <p>{importando ? 'Importando...' : 'Importar Excel'}</p>
+                            </button>
+
+                        </div>
+                        
+                        <div className='functions'>
+                            {/* Modo de importaciÃ³n */}
+                            <select
+                                value={modoImportacion}
+                                onChange={e =>
+                                    setModoImportacion(e.target.value as ModoImport)
+                                }
+                                disabled={importando}
+                            >
+                                <option value="sumar">Sumar cantidades</option>
+                                <option value="reemplazar">Reemplazar cantidades</option>
+                            </select>
+
+                            {/* Input oculto */}
+                            <input
+                                ref={inputExcel}
+                                type="file"
+                                accept=".xlsx,.xls"
+                                hidden
+                                onChange={manejarImportacion}
+                            />
+
+                            
+                        </div>
+
+                        <div className='mensajes'>
+                            {importando && ( 
+                                <div className="import-progress">
+                                    <p>Importando inventario...</p>
+                                    <div className='progress-bar'>
+                                        <progress
+                                            value={progresoImportacion}
+                                            max={100}
+                                        />
+
+                                        <span>{progresoImportacion}%</span>
+                                    </div>
+                                </div>
+                            )}
+                            {errorExcel && <p role='alert'>{errorExcel}</p>}
+                            {resultadoImportacion && (
+                                <p role="status">{resultadoImportacion}</p>
+                            )}
+                        </div>
+                        
+                        
+                    </div>
+                    
+
+                    
+
+                    
+                    
+                </ul>
+
+                <ul className="nav-admin">
+                    <Link to="/admin"><li><i className="pi pi-th-large"></i><p>Panel Control</p></li></Link>  
+                </ul>
+            </nav>
+        
+            <div className="sidebar-user">
+                <img src="" alt="avatar" />
+                
+                <Link to="/perfil">
+                    <div className="sidebar-user-info">
+                        <h2>{user?.username || 'Cargando...'}</h2>
+                        <p>{user?.email || 'Cargando...'}</p>
+                    </div>
+                </Link>
+                
+        
+                {user && <button 
+                    className="sidebar-logout"
+                    onClick={() => void logout()}
+                    aria-label="Cerrar sesiÃ³n"
+                    title="Cerrar sesiÃ³n"
+                >
+                    <i className="pi pi-sign-out"></i>
+                </button>}
+            </div>
+        
+        </aside>
+    )
+    
+}
+
+export default Sidebar
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\components\SidebarControl.tsx
+==================================================
+
+import '../assets/scss/sidebar.scss';
+import { Link } from 'react-router-dom'
+
+import { useAuth } from '@/hooks/useAuth'
+
+function SidebarControl () {
+    const { user, logout } = useAuth()
+
+    return (
+        <aside className="sidebar">
+        
+            <nav className="sidebar-nav">
+                <ul>
+                    <li className="lista"><Link to="/admin"><p>Panel Control</p></Link></li>
+                    <li className="lista"><Link to="/auth"><p>Auth</p></Link></li>
+                </ul>
+            </nav>
+        
+            <div className="sidebar-user">
+                <div className="sidebar-avatar"></div>
+        
+                <div className="sidebar-user-info">
+                    <strong></strong>
+                    <span>Administrador</span>
+                </div>
+
+                {user && <button 
+                    className="sidebar-logout"
+                    onClick={() => void logout()}
+                    aria-label="Cerrar sesiÃ³n"
+                    title="Cerrar sesiÃ³n"
+                >
+                    <i className="pi pi-sign-out"></i>
+                </button>}
+            </div>
+        
+        </aside>
+    )
+    
+}
+
+export default SidebarControl
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\components\.bak\Inventory\InventoryFilters.tsx
+==================================================
+
+
+import type { InventoryFilter } from '@/types/inventory.types'
+
+interface Props {
+    filters: InventoryFilter
+    sections: string[]
+    onChange: (filters: InventoryFilter) => void
+}
+
+const InventoryFilters = ({ filters, sections, onChange }: Props) => {
+    const update = (key: keyof InventoryFilter, value: string) => {
+        onChange({ ...filters, [key]: value })
+    }
+
+    return (
+        <section className="inventory-filters">
+            <div className="inventory-search">
+                <span>âŒ•</span>
+                <input
+                    type="search"
+                    placeholder="Buscar por cÃ³digo o ubicaciÃ³n..."
+                    value={filters.search}
+                    onChange={e => update('search', e.target.value)}
+                />
+            </div>
+
+            <select
+                value={filters.section}
+                onChange={e => update('section', e.target.value)}
+            >
+                <option value="all">Todas las secciones</option>
+                <option value="none">Sin secciÃ³n</option>
+
+                {sections.map(section => (
+                    <option key={section} value={section}>
+                        {section}
+                    </option>
+                ))}
+            </select>
+
+            <select
+                value={filters.etiqueta}
+                onChange={e => update('etiqueta', e.target.value)}
+            >
+                <option value="all">Todas las etiquetas</option>
+                <option value="pending">Pendientes</option>
+                <option value="completed">Completadas</option>
+            </select>
+        </section>
+    )
+}
+
+export default InventoryFilters
+
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\components\.bak\Inventory\InventoryForm.tsx
+==================================================
+
+
+import { useEffect, useState } from 'react'
+
+import type {
+    InventoryItem,
+    CreateInventoryItem
+} from '@/types/inventory.types'
+
+interface Props {
+    articulo: InventoryItem | null
+    onSave: (data: CreateInventoryItem) => Promise<void>
+    onClose: () => void
+}
+
+const initialForm: CreateInventoryItem = {
+    ubicacion: '',
+    codigo: '',
+    cantidad: 0,
+    formato: '',
+    section: null,
+    estado_etiqueta: false
+}
+
+const InventoryForm = ({ articulo, onSave, onClose }: Props) => {
+    const [form, setForm] = useState<CreateInventoryItem>(initialForm)
+    const [saving, setSaving] = useState(false)
+    const [error, setError] = useState<string | null>(null)
+
+    useEffect(() => {
+        if (articulo) {
+            setForm({
+                ubicacion: articulo.ubicacion,
+                codigo: articulo.codigo,
+                cantidad: articulo.cantidad,
+                formato: articulo.formato,
+                section: articulo.section,
+                estado_etiqueta: articulo.estado_etiqueta
+            })
+        } else {
+            setForm(initialForm)
+        }
+
+        setError(null)
+    }, [articulo])
+
+    const update = (
+        key: keyof CreateInventoryItem,
+        value: string | number | boolean | null
+    ) => {
+        setForm(previous => ({
+            ...previous,
+            [key]: value
+        }))
+    }
+
+    const submit = async (e: React.FormEvent) => {
+        e.preventDefault()
+
+        if (!form.codigo.trim() || !form.ubicacion.trim()) {
+            setError('El cÃ³digo y la ubicaciÃ³n son obligatorios.')
+            return
+        }
+
+        try {
+            setSaving(true)
+            setError(null)
+
+            await onSave({
+                ...form,
+                codigo: form.codigo.trim(),
+                ubicacion: form.ubicacion.trim(),
+                section: form.section?.trim() || null,
+                formato: form.formato?.trim() || null
+            })
+
+            onClose()
+        } catch (err) {
+            console.error(err)
+            setError('No se pudo guardar el artÃ­culo.')
+        } finally {
+            setSaving(false)
+        }
+    }
+
+    return (
+        <div className="inventory-modal-backdrop" onMouseDown={onClose}>
+            <form
+                className="inventory-form"
+                onSubmit={submit}
+                onMouseDown={e => e.stopPropagation()}
+            >
+                <div className="inventory-form-header">
+                    <div>
+                        <span>GESTIÃ“N DE ALMACÃ‰N</span>
+                        <h2>{articulo ? 'Editar artÃ­culo' : 'Nuevo artÃ­culo'}</h2>
+                    </div>
+
+                    <button type="button" onClick={onClose}>Ã—</button>
+                </div>
+
+                <div className="inventory-form-body">
+                    <label>
+                        CÃ³digo del artÃ­culo *
+                        <input
+                            value={form.codigo}
+                            onChange={e => update('codigo', e.target.value)}
+                            required
+                        />
+                    </label>
+
+                    <label>
+                        UbicaciÃ³n *
+                        <input
+                            value={form.ubicacion}
+                            onChange={e => update('ubicacion', e.target.value)}
+                            placeholder="Ej. A-01"
+                            required
+                        />
+                    </label>
+
+                    <div className="inventory-form-row">
+                        <label>
+                            Cantidad
+                            <input
+                                type="number"
+                                min="0"
+                                value={form.cantidad}
+                                onChange={e => update(
+                                    'cantidad',
+                                    Number(e.target.value)
+                                )}
+                            />
+                        </label>
+
+                        <label>
+                            Formato
+                            <input
+                                value={form.formato ?? ''}
+                                onChange={e => update('formato', e.target.value)}
+                                placeholder="Ej. Caja"
+                            />
+                        </label>
+                    </div>
+
+                    <label>
+                        SecciÃ³n
+                        <input
+                            value={form.section ?? ''}
+                            onChange={e => update('section', e.target.value)}
+                            placeholder="Ej. A, B, C..."
+                        />
+                    </label>
+
+                    {articulo && (
+                        <label className="inventory-checkbox">
+                            <input
+                                type="checkbox"
+                                checked={Boolean(form.estado_etiqueta)}
+                                onChange={e => update(
+                                    'estado_etiqueta',
+                                    e.target.checked
+                                )}
+                            />
+                            Etiqueta completada
+                        </label>
+                    )}
+
+                    {error && (
+                        <p className="inventory-form-error">{error}</p>
+                    )}
+                </div>
+
+                <div className="inventory-form-footer">
+                    <button
+                        type="button"
+                        className="inventory-secondary-button"
+                        onClick={onClose}
+                    >
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        className="inventory-primary-button"
+                        disabled={saving}
+                    >
+                        {saving ? 'Guardando...' : 'Guardar artÃ­culo'}
+                    </button>
+                </div>
+            </form>
+        </div>
+    )
+}
+
+export default InventoryForm
+
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\components\.bak\Inventory\InventoryHeader.tsx
+==================================================
+
+
+interface InventoryHeaderProps {
+    total: number
+    onCreate: () => void
+}
+
+const InventoryHeader = ({ total, onCreate }: InventoryHeaderProps) => {
+    return (
+        <section className="inventory-header">
+            <div>
+                <span className="inventory-eyebrow">GESTIÃ“N DE ALMACÃ‰N</span>
+                <h1>Inventario</h1>
+                <p>Consulta y administra los artÃ­culos almacenados.</p>
+            </div>
+
+            <div className="inventory-header-actions">
+                <div className="inventory-total">
+                    <span>ArtÃ­culos registrados</span>
+                    <strong>{total}</strong>
+                </div>
+
+                <button
+                    className="inventory-primary-button"
+                    onClick={onCreate}
+                >
+                    <span>+</span> Nuevo artÃ­culo
+                </button>
+            </div>
+        </section>
+    )
+}
+
+export default InventoryHeader
+
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\components\.bak\Inventory\InventoryTable.tsx
+==================================================
+
+
+import type { InventoryItem } from '@/types/inventory.types'
+
+interface Props {
+    articulos: InventoryItem[]
+    onEdit: (articulo: InventoryItem) => void
+    onDelete: (articulo: InventoryItem) => void
+    onToggleLabel: (articulo: InventoryItem) => void
+}
+
+const InventoryTable = ({
+    articulos,
+    onEdit,
+    onDelete,
+    onToggleLabel
+}: Props) => {
+    if (articulos.length === 0) {
+        return (
+            <div className="inventory-empty">
+                <span className="inventory-empty-icon">â–¤</span>
+                <h3>No hay artÃ­culos</h3>
+                <p>No se han encontrado artÃ­culos con estos filtros.</p>
+            </div>
+        )
+    }
+
+    return (
+        <div className="inventory-table-wrapper">
+            <table className="inventory-table">
+                <thead>
+                    <tr>
+                        <th>ArtÃ­culo</th>
+                        <th>UbicaciÃ³n</th>
+                        <th>SecciÃ³n</th>
+                        <th>Cantidad</th>
+                        <th>Formato</th>
+                        <th>Etiqueta</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {articulos.map(articulo => (
+                        <tr key={articulo.id}>
+                            <td>
+                                <strong>{articulo.codigo}</strong>
+                                <small>ID #{articulo.id}</small>
+                            </td>
+
+                            <td>{articulo.ubicacion}</td>
+
+                            <td>
+                                <span className="inventory-section">
+                                    {articulo.section || 'Sin secciÃ³n'}
+                                </span>
+                            </td>
+
+                            <td>
+                                <strong>{articulo.cantidad}</strong>
+                            </td>
+
+                            <td>{articulo.formato || 'â€”'}</td>
+
+                            <td>
+                                <button
+                                    type="button"
+                                    className={`inventory-status ${
+                                        articulo.estado_etiqueta
+                                            ? 'is-completed'
+                                            : 'is-pending'
+                                    }`}
+                                    onClick={() => onToggleLabel(articulo)}
+                                    title="Cambiar estado de etiqueta"
+                                >
+                                    <span />
+                                    {articulo.estado_etiqueta
+                                        ? 'Completada'
+                                        : 'Pendiente'}
+                                </button>
+                            </td>
+
+                            <td>
+                                <div className="inventory-actions">
+                                    <button
+                                        type="button"
+                                        title="Editar artÃ­culo"
+                                        onClick={() => onEdit(articulo)}
+                                    >
+                                        Editar
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        className="is-danger"
+                                        title="Eliminar artÃ­culo"
+                                        onClick={() => onDelete(articulo)}
+                                    >
+                                        Eliminar
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    )
+}
+
+export default InventoryTable
+
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\components\Auth\Auth.tsx
+==================================================
+
+import "@/assets/scss/auth/loginregister.scss"
+
+import { useState } from 'react'
+import type { SubmitEvent } from 'react'
+import { Link } from 'react-router-dom'
+import { useAuthActions } from '@/hooks/useAuthActions'
+
+export default function Auth() {
+    const { logearse, registrarse, errorLogin, errorRegistro } = useAuthActions()
+
+    const [registerActive, setRegisterActive] = useState(false)
+
+    const toggleRegister = () => {
+        setRegisterActive(!registerActive);
+    };
+
+    // Login
+    const [lemail, setLemail] = useState('')
+    const [lpassword, setLpassword] = useState('')
+
+    // Registro
+    const [rusername, setRusername] = useState('')
+    const [remail, setRemail] = useState('')
+    const [rpassword, setRpassword] = useState('')
+
+    // const toggle = () => setIsActive((v) => !v)
+
+    const handleLogin = (e: SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault()
+        void logearse({ email: lemail, password: lpassword })
+    }
+
+    const handleRegister = (e: SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault()
+        void registrarse({ username: rusername, email: remail, password: rpassword })
+    }
+
+    return (
+        <section className="auth">
+            {errorLogin && (
+                <span>
+                    <b>Error al loguearse:</b> {errorLogin}
+                </span>
+            )}
+            {errorRegistro && (
+                <span>
+                    <b>Error al registrarse:</b> {errorRegistro}
+                </span>
+            )}
+            <article className={`login ${registerActive ? 'active' : ''}`}>
+                <form onSubmit={handleLogin}>
+                    <h2>Iniciar SesiÃ³n</h2>
+                    <div>
+                        <label htmlFor="email">Email</label>
+                        <input
+                            id="email"
+                            type="text"
+                            value={lemail}
+                            onChange={(e) => setLemail(e.target.value)}
+                            placeholder="Email"
+                        />
+                    </div>
+                    <div>
+                        <label htmlFor="password">ContraseÃ±a</label>
+                        <input
+                            id="password"
+                            type="password"
+                            value={lpassword}
+                            onChange={(e) => setLpassword(e.target.value)}
+                            placeholder="ContraseÃ±a"
+                        />
+                    </div>
+                    
+                    <button type="submit">Enviar</button>
+                    <Link to="/auth/forgotten">
+                        <p className="clic">Â¿Quieres recuperar tu contraseÃ±a?</p>
+                    </Link>
+
+                    {registerActive ? (
+                        <button type="button" onClick={toggleRegister}>
+                            Inicia SesiÃ³n
+                        </button>
+                    ) : (
+                        <button type="button" onClick={toggleRegister}>Registrate</button>
+                    )}
+                </form>
+            </article>
+
+            <article className={`Registro ${registerActive ? '' : 'active'}`}>
+                <form onSubmit={handleRegister}>
+                    <h2>Crear Cuenta</h2>
+                    <div>
+                        <label htmlFor="username">Usuario</label>
+                        <input
+                            id="username"
+                            type="text"
+                            value={rusername}
+                            onChange={(e) => setRusername(e.target.value)}
+                            placeholder="Usuario"
+                        />
+                    </div>
+                    <div>
+                        <label htmlFor="email">Email</label>
+                        <input
+                            id="email"
+                            type="text"
+                            value={remail}
+                            onChange={(e) => setRemail(e.target.value)}
+                            placeholder="Email"
+                        />
+                    </div>
+                    <div>
+                        <label htmlFor="password">ContraseÃ±a</label>
+                        <input
+                            id="password"
+                            type="password"
+                            value={rpassword}
+                            onChange={(e) => setRpassword(e.target.value)}
+                            placeholder="ContraseÃ±a"
+                        />
+                    </div>
+                    
+                    <button type="submit">Enviar</button>
+
+                    {registerActive ? (
+                        <button type="button" onClick={toggleRegister}>
+                            Inicia SesiÃ³n
+                        </button>
+                    ) : (
+                        <button type="button" onClick={toggleRegister}>Registrate</button>
+                    )}
+                </form>
+            </article>
+        </section>
+    )
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\components\Auth\Calendar.tsx
+==================================================
+
+import { useState } from "react";
+import {
+    getDaysInMonth,
+    getFirstDayOfMonth,
+    isToday
+} from "@/utils/calendar.utils";
+
+import "@/assets/scss/calendar.scss"
+
+const MONTHS = [
+    "Enero", "Febrero", "Marzo", "Abril",
+    "Mayo", "Junio", "Julio", "Agosto",
+    "Septiembre", "Octubre", "Noviembre", "Diciembre"
+];
+
+const WEEKDAYS = [
+    "Lun", "Mar", "MiÃ©", "Jue", "Vie", "SÃ¡b", "Dom"
+];
+
+export default function Calendar() {
+    const [currentMonth, setCurrentMonth] = useState(() => {
+        const today = new Date();
+
+        return new Date(
+            today.getFullYear(),
+            today.getMonth(),
+            1
+        );
+    });
+
+    
+    const [selectedDate, setSelectedDate] = useState(new Date());
+
+    const [tareaXD, settareaXD] = useState('')
+
+    const year = currentMonth.getFullYear();
+    const month = currentMonth.getMonth();
+
+    const daysInMonth = getDaysInMonth(year, month);
+    const firstDay = getFirstDayOfMonth(year, month);
+
+    const days: (number | null)[] = [
+        ...Array<number | null>(firstDay).fill(null),
+        ...Array.from(
+            { length: daysInMonth },
+            (_, index) => index + 1
+        )
+    ];
+
+    function changeMonth(offset: number) {
+        setCurrentMonth(new Date(year, month + offset, 1));
+    }
+
+    return (
+        <section className="calendar">
+            <header className="calendar-header">
+                <button
+                    type="button"
+                    onClick={() => changeMonth(-1)}
+                    aria-label="Mes anterior"
+                >
+                    â€¹
+                </button>
+
+                <h2>
+                    {MONTHS[month]} {year}
+                </h2>
+
+                <button
+                    type="button"
+                    onClick={() => changeMonth(1)}
+                    aria-label="Mes siguiente"
+                >
+                    â€º
+                </button>
+            </header>
+
+            <div className="calendar-grid">
+
+
+                {WEEKDAYS.map((weekday) => (
+                    <div
+                        key={weekday}
+                        className="calendar-weekday"
+                    >
+                        {weekday}
+                    </div>
+                ))}
+
+                {days.map((day, index) => {
+                    if (day === null) {
+                        return (
+                            <div
+                                key={`empty-${index}`}
+                                className="calendar__empty"
+                            />
+                        );
+                    }
+
+                    const today = isToday(year, month, day);
+
+                    const selected =
+                        selectedDate.getFullYear() === year &&
+                        selectedDate.getMonth() === month &&
+                        selectedDate.getDate() === day;
+
+                    const classes = [
+                        "calendar__day",
+                        today ? "calendar__day--today" : "",
+                        selected ? "calendar__day--selected" : ""
+                    ].filter(Boolean).join(" ");
+
+                    return (
+                        <button
+                            key={day}
+                            type="button"
+                            className={classes}
+                            onClick={() => {
+                                setSelectedDate(
+                                    new Date(year, month, day)
+                                );
+                            }}
+                            aria-pressed={selected}
+                            aria-current={today ? "date" : undefined}
+                        >
+                            <h3>{day}</h3>
+                            <p>{tareaXD}</p>
+
+                        </button>
+                    );
+                })}
+            </div>
+
+            <input 
+                type="text" 
+                value={tareaXD}
+                onChange={(e) => settareaXD(e.target.value)}
+            />
+        </section>
+    );
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\components\Auth\Calendario.tsx
+==================================================
+
+function HomeView () {
+    return (
+        <div>
+            <h1>Calendario</h1>
+
+        </div>
+    )
+}
+
+export default HomeView
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\components\ControlPanel\PermisosModulares.tsx
+==================================================
+
+import { useEffect } from 'react'
+import type { SubmitEvent } from 'react'
+import { useRoutesPermissions } from '@/hooks/useRoutesPermissions'
+
+export default function PermisosModulares() {
+    const {
+        routesPermisos,
+        inputRouteAPI,
+        setInputRouteAPI,
+        inputMethod,
+        setInputMethod,
+        inputRIDPermission,
+        setInputRIDPermission,
+        inputIsPublic,
+        setInputIsPublic,
+        modoFormularioRoutesPermissions,
+        obtenerFRoutesPermissions,
+        creaFRoutePermission,
+        editarFRoutePermission,
+        eliminarFRoutePermission,
+    } = useRoutesPermissions()
+
+    useEffect(() => {
+        void obtenerFRoutesPermissions()
+    }, [obtenerFRoutesPermissions])
+
+    const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault()
+        void creaFRoutePermission()
+    }
+
+    const textoBoton = modoFormularioRoutesPermissions === 'crear' ? 'Crear Ruta' : 'Editar Ruta'
+
+    return (
+        <div>
+            <h1>Crear Rutas API</h1>
+            <form onSubmit={handleSubmit}>
+                <input
+                    type="text"
+                    value={inputRouteAPI}
+                    onChange={(e) => setInputRouteAPI(e.target.value)}
+                    placeholder="Ruta de la api"
+                />
+                <input
+                    type="text"
+                    value={inputMethod}
+                    onChange={(e) => setInputMethod(e.target.value)}
+                    placeholder="Metodo"
+                />
+                <input
+                    type="number"
+                    value={inputRIDPermission ?? ''}
+                    onChange={(e) =>
+                        setInputRIDPermission(e.target.value ? Number(e.target.value) : null)
+                    }
+                    placeholder="ID permiso"
+                />
+                <select
+                    value={String(inputIsPublic)}
+                    onChange={(e) => setInputIsPublic(e.target.value === 'true')}
+                >
+                    <option value="true">PÃºblica</option>
+                    <option value="false">Privada</option>
+                </select>
+                <button type="submit">{textoBoton}</button>
+            </form>
+
+            <h1>Tabla de Rutas API</h1>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID Ruta API</th>
+                        <th>Ruta API</th>
+                        <th>Method</th>
+                        <th>ID Permiso</th>
+                        <th>Es Publico</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {routesPermisos.map((routePermiso) => (
+                        <tr key={routePermiso.id_route_permission}>
+                            <td>{routePermiso.id_route_permission}</td>
+                            <td>{routePermiso.route}</td>
+                            <td>{routePermiso.method}</td>
+                            <td>{routePermiso.id_permission}</td>
+                            <td>{String(routePermiso.is_public)}</td>
+                            <td>
+                                <button onClick={() => editarFRoutePermission(routePermiso)}>editar</button>
+                            </td>
+                            <td>
+                                <button
+                                onClick={() => void eliminarFRoutePermission(routePermiso.id_route_permission)}
+                                >
+                                eliminar
+                                </button>
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    )
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\components\ControlPanel\PermisosYRoles.tsx
+==================================================
+
+import { useEffect } from 'react'
+import type { SubmitEvent } from 'react'
+import { usePermissions } from '@/hooks/usePermissions'
+import { useRoles } from '@/hooks/useRoles'
+import { useRolesPermissions } from '@/hooks/useRolesPermissions'
+
+export default function PermisosYRoles() {
+    const {
+        permisos,
+        nombrePermiso,
+        setNombrePermiso,
+        modoFormularioPermissions,
+        obtenerFPermissions,
+        creaFPermissions,
+        editarFPermissions,
+        eliminarFPermissions,
+    } = usePermissions()
+
+    const {
+        roles,
+        nombreRoles,
+        setNombreRoles,
+        modoFormularioRoles,
+        obtenerFRoles,
+        creaFRol,
+        editarFRol,
+        eliminarFRol,
+    } = useRoles()
+
+    const {
+        rolesPermissions,
+        inputIDRoles,
+        setInputIDRoles,
+        inputIDPermissions,
+        setInputIDPermissions,
+        obtenerFRolesPermissions,
+        creaFRolePermission,
+        eliminarFRolePermission,
+    } = useRolesPermissions()
+
+    useEffect(() => {
+        void obtenerFPermissions()
+        void obtenerFRoles()
+        void obtenerFRolesPermissions()
+    }, [obtenerFPermissions, obtenerFRoles, obtenerFRolesPermissions])
+
+    const submit = (accion: () => Promise<void>) => (e: SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault()
+        void accion()
+    }
+
+    const aNumeroONull = (valor: string) => (valor ? Number(valor) : null)
+
+    return (
+        <div>
+            <h1>Tabla de Permisos</h1>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID Permission</th>
+                        <th>Nombre Permission</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {permisos.map((permiso) => (
+                        <tr key={permiso.id_permission}>
+                            <td>{permiso.id_permission}</td>
+                            <td>{permiso.nombre}</td>
+                            <td>
+                                <button onClick={() => editarFPermissions(permiso)}>editar</button>
+                            </td>
+                            <td>
+                                <button onClick={() => void eliminarFPermissions(permiso.id_permission)}>
+                                eliminar
+                                </button>
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+            <form onSubmit={submit(creaFPermissions)}>
+                <input
+                    type="text"
+                    value={nombrePermiso}
+                    onChange={(e) => setNombrePermiso(e.target.value)}
+                    placeholder="Escribe el permiso"
+                />
+                <button type="submit">
+                    {modoFormularioPermissions === 'crear' ? 'Crear permiso' : 'Editar Permiso'}
+                </button>
+            </form>
+
+            <h1>Tabla de roles</h1>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID Rol</th>
+                        <th>Nombre Rol</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {roles.map((rol) => (
+                        <tr key={rol.id_rol}>
+                            <td>{rol.id_rol}</td>
+                            <td>{rol.rol_name}</td>
+                            <td>
+                                <button onClick={() => editarFRol(rol)}>editar</button>
+                            </td>
+                            <td>
+                                <button onClick={() => void eliminarFRol(rol.id_rol)}>eliminar</button>
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+            <form onSubmit={submit(creaFRol)}>
+                <input
+                type="text"
+                value={nombreRoles}
+                onChange={(e) => setNombreRoles(e.target.value)}
+                placeholder="Escribe el rol"
+                />
+                <button type="submit">
+                {modoFormularioRoles === 'crear' ? 'Crear Rol' : 'Editar Rol'}
+                </button>
+            </form>
+
+            <h1>AsignaciÃ³n de Roles y permisos</h1>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre Rol</th>
+                        <th>ID Rol</th>
+                        <th>Nombre Permission</th>
+                        <th>ID Permission</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {rolesPermissions.map((rp) => (
+                        <tr key={`${rp.id_rol}-${rp.id_permission}`}>
+                            <td>{rp.role}</td>
+                            <td>{rp.id_rol}</td>
+                            <td>{rp.permission}</td>
+                            <td>{rp.id_permission}</td>
+                            <td>
+                                <button onClick={() => void eliminarFRolePermission(rp.id_rol, rp.id_permission)}>
+                                eliminar
+                                </button>
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+            <form onSubmit={submit(creaFRolePermission)}>
+                <input
+                    type="number"
+                    value={inputIDRoles ?? ''}
+                    onChange={(e) => setInputIDRoles(aNumeroONull(e.target.value))}
+                    placeholder="Escribe el ID del rol"
+                />
+                <input
+                    type="number"
+                    value={inputIDPermissions ?? ''}
+                    onChange={(e) => setInputIDPermissions(aNumeroONull(e.target.value))}
+                    placeholder="Escribe el ID del permiso"
+                />
+                <button type="submit">Crear</button>
+            </form>
+        </div>
+    )
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\components\ControlPanel\UsuariosAPI.tsx
+==================================================
+
+import { useEffect } from 'react'
+import type { SubmitEvent } from 'react'
+import { useUsuarios } from '@/hooks/useUsuarios'
+
+export default function UsuariosAPI() {
+    const {
+        usuarios,
+        idUsuarioSel,
+        inputUsuario,
+        setInputUsuario,
+        inputEmail,
+        setInputEmail,
+        inputIdRol,
+        setInputIdRol,
+        inputVerified,
+        setInputVerified,
+        obtenerFUsuarios,
+        enviarFUsuarios,
+        editarFUsuario,
+        eliminarFUsuario,
+        resetUsuarioFormulario,
+    } = useUsuarios()
+
+    useEffect(() => {
+        void obtenerFUsuarios()
+    }, [obtenerFUsuarios])
+
+    const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault()
+        void enviarFUsuarios()
+    }
+
+    return (
+        <div>
+            <form onSubmit={handleSubmit}>
+                <h1>Editar</h1>
+
+                <label htmlFor="usuario">Usuario</label>
+                <input
+                    id="usuario"
+                    type="text"
+                    value={inputUsuario}
+                    onChange={(e) => setInputUsuario(e.target.value)}
+                    placeholder="Usuario"
+                />
+
+                <label htmlFor="email">Email</label>
+                <input
+                    id="email"
+                    type="text"
+                    value={inputEmail}
+                    onChange={(e) => setInputEmail(e.target.value)}
+                    placeholder="Email"
+                />
+
+                <label htmlFor="id_rol">id_rol</label>
+                <input
+                    id="id_rol"
+                    type="number"
+                    value={inputIdRol ?? ''}
+                    onChange={(e) => setInputIdRol(e.target.value ? Number(e.target.value) : null)}
+                    placeholder="id_rol"
+                />
+
+                <label htmlFor="verified">Verified</label>
+                <input
+                    id="verified"
+                    type="checkbox"
+                    checked={inputVerified}
+                    onChange={(e) => setInputVerified(e.target.checked)}
+                />
+
+                <button type="submit" disabled={idUsuarioSel === null}>
+                    Enviar
+                </button>
+                {idUsuarioSel !== null && (
+                    <button type="button" onClick={resetUsuarioFormulario}>
+                        Cancelar
+                    </button>
+                )}
+            </form>
+
+            <h1>Lista de usuarios</h1>
+            <table>
+                <thead>
+                    <tr>
+                        <th>id</th>
+                        <th>username</th>
+                        <th>email</th>
+                        <th>create_at</th>
+                        <th>id_rol</th>
+                        <th>verified</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {usuarios.map((usuario) => (
+                        <tr key={usuario.id}>
+                            <td>{usuario.id}</td>
+                            <td>{usuario.username}</td>
+                            <td>{usuario.email}</td>
+                            <td>{String(usuario.create_at)}</td>
+                            <td>{usuario.id_rol}</td>
+                            <td>{String(usuario.verified)}</td>
+                            <td>
+                                <button onClick={() => editarFUsuario(usuario)}>Editar</button>
+                            </td>
+                            <td>
+                                <button onClick={() => void eliminarFUsuario(usuario.id)}>Eliminar</button>
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    )
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\components\Inventory\InventoryArticles.tsx
+==================================================
+
+import '@/assets/scss/Inventory/inventoryArticles.scss'
+
+import type { Stock } from '@/types/inventory.types'
+
+import { formatDate } from '@/utils/formatDate'
+
+interface InventoryArticlesProps {
+    inventario: Stock[]
+    onEditar: (articulo: Stock) => void
+    onBorrar: (articulo: Stock) => void
+}
+
+const InventoryArticles = ({ inventario, onEditar, onBorrar }: InventoryArticlesProps) => {
+    return (
+        <section className="inventoryArticles">
+            {inventario.length > 0 ? (
+                inventario.map(articulo => (
+                    <article key={articulo.id}>
+
+                        <h2>{articulo.codigo}</h2>
+                        <hr />
+                        <div className='ubicacion'>
+                            <p><b>UbicaciÃ³n:</b> {articulo.ubicacion}</p>
+                            <p><b>SecciÃ³n:</b> {articulo.section ?? '-'}</p>
+                        </div>
+                        <hr />
+                        <div className='footer'>
+                            <span>
+                                {articulo.estado_etiqueta ? 'Buen estado' : 'Mal estado'}
+                            </span>
+                            <small>{formatDate(articulo.created_at)}</small>
+                        </div>
+                        
+                    
+                        {/* TODO: cantidad, formato, etiqueta */}
+                        <div className='actions'>
+                            <i 
+                                className='pi pi-pen-to-square'
+                                onClick={() => onEditar(articulo)}    
+                            ></i>
+                            <i 
+                                className='pi pi-trash' 
+                                onClick={() => onBorrar(articulo)}
+                            ></i>
+                        </div>
+                        
+                        
+                    </article>
+                ))
+            ) : (
+                <p>No hay artÃ­culos que coincidan.</p>
+            )}
+
+        </section>
+            
+    )
+}
+
+export default InventoryArticles
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\components\Inventory\InventoryFilters.tsx
+==================================================
+
+import '@/assets/scss/Inventory/inventoryFilters.scss'
+
+
+interface InventoryFiltersProps {
+    busqueda: string
+    onChange: (valor: string) => void
+}
+
+const InventoryFilters = ({ busqueda, onChange }: InventoryFiltersProps) => {
+    return (
+        <section className='inventoryFilters'>
+            <i className='pi pi-barcode'></i>
+            <div className='searchBar'>
+                <input
+                    type='search'
+                    value={busqueda}
+                    onChange={e => onChange(e.target.value)}
+                    placeholder='CÃ³digo, ubicaciÃ³n, secciÃ³n, formato, cantidad o estado'
+                />
+                <i className='pi pi-search'></i>
+            </div>
+        </section>
+    )
+}
+
+export default InventoryFilters
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\components\Inventory\InventoryForm.tsx
+==================================================
+
+import '@/assets/scss/Inventory/InventoryForm.scss'
+
+import type { InventoryFormProps } from '@/types/inventory.types'
+
+function InventoryForm (
+    {
+        form,
+        modo,
+        guardando,
+        errorForm,
+        handleChange,
+        enviarFormulario,
+        cerrarFormulario
+    }: InventoryFormProps
+) {
+    return (
+        <section className='inventoryFormSection'>
+            <div className='inventoryForm'>
+                <form className='inventoryForm' onSubmit={enviarFormulario}>
+                    <div className='closeIcon'>
+                        <i className='pi pi-times' onClick={cerrarFormulario}></i>
+                    </div>
+                    
+                    
+                    <h2>{modo === 'Crear' ? 'AÃ±adir artÃ­culo' : `Editar: ${form.codigo}`}</h2>
+
+                    <label>
+                        CÃ³digo: *
+                        <input
+                            value={form.codigo}
+                            onChange={e => handleChange('codigo', e.target.value)}
+                            required
+                        />
+                    </label>
+
+                    <label>
+                        UbicaciÃ³n: *
+                        <input
+                            value={form.ubicacion}
+                            onChange={e => handleChange('ubicacion', e.target.value)}
+                            required
+                        />
+                    </label>
+
+                    <label>
+                        SecciÃ³n:
+                        <input
+                            value={form.section}
+                            onChange={e => handleChange('section', e.target.value)}
+                        />
+                    </label>
+
+                    <label>
+                        Cantidad:
+                        <input
+                            type='number'
+                            min={0}
+                            step={1}
+                            value={form.cantidad}
+                            onChange={e => handleChange('cantidad', e.target.value)}
+                        />
+                    </label>
+
+                    <label>
+                        Formato:
+                        <input
+                            value={form.formato}
+                            onChange={e => handleChange('formato', e.target.value)}
+                        />
+                    </label>
+
+                    <label>
+                        Estado de la etiqueta:
+                        <div className='estadoEtiqueta'>
+                            <input
+                                type='checkbox'
+                                checked={form.estado_etiqueta}
+                                onChange={e => handleChange('estado_etiqueta', e.target.checked)}
+                            />
+                            <p>{form.estado_etiqueta ? 'Buen estado' : 'Mal estado'}</p>
+                        </div>
+                        
+                    </label>
+
+
+
+                    
+
+                    {errorForm && <p role='alert'>{errorForm}</p>}
+
+                    <button type='submit' disabled={guardando}>
+                        {guardando ? 'Guardando...' : modo === 'Crear' ? 'Crear' : 'Actualizar'}
+                    </button>
+                    <button type='button' onClick={cerrarFormulario}>Cancelar</button>
+                </form>
+            </div>
+        </section>
+            
+    )
+}
+
+export default InventoryForm
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\components\Inventory\InventoryTable.tsx
+==================================================
+
+import type { Stock } from '@/types/inventory.types'
+
+interface InventoryTableProps {
+    inventario: Stock[]
+}
+
+const InventoryTable =  ({ inventario }: InventoryTableProps) =>  {
+    return (
+        <section className='inventoryTable'>
+            <h1>Tabla de Inventario</h1>
+            <p>Total de articulos: {inventario.length}</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>UbicaciÃ³n</th>
+                        <th>SecciÃ³n</th>
+                        <th>CÃ³digo</th>
+                        <th>Cantidad</th>
+                        <th>Formato</th>
+                        <th>Etiqueta</th>
+                        <th>Estado etiqueta</th>
+                        <th>Fecha creaciÃ³n</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {inventario.length > 0 ? (
+                        inventario.map((articulo) => (
+                            <tr key={articulo.id}>
+                                <td>{articulo.id}</td>
+                                <td>{articulo.ubicacion}</td>
+                                <td>{articulo.section ?? '-'}</td>
+                                <td>{articulo.codigo}</td>
+                                <td>{articulo.cantidad}</td>
+                                <td>{articulo.formato ?? '-'}</td>
+                                <td>{articulo.etiqueta ?? '-'}</td>
+                                <td>
+                                    {articulo.estado_etiqueta ? 'Buen estado' : 'Mal estado'}
+                                </td>
+                                <td>{articulo.created_at}</td>
+                            </tr>
+                        ))
+                    ) : (
+                        <tr>
+                            <td colSpan={9}>
+                                No hay artÃ­culos en el inventario.
+                            </td>
+                        </tr>
+                    )}
+                </tbody>
+            </table>
+
+        </section>
+            
+    )
+}
+
+export default InventoryTable
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\components\Scanner\BarcodeScanner.tsx
+==================================================
+
+import '@/assets/scss/Scanner/BarcodeScanner.scss'
+
+import { useEffect, useRef } from 'react';
+
+import { useBarcodeScanner } from '../../hooks/useBarcodeScanner';
+
+import { isNativePlatform } from '@/utils/scanner/platform';
+
+import { copiarTexto } from '@/services/scanner/clipboard.service';
+
+import type {
+    BarcodeScannerProps,
+    Resultado
+} from '../../types/scanner.types';
+
+
+import Scanner from './Scanner';
+
+import ScannerActions from './ScannerActions';
+
+import ZoomControl from './ZoomControl';
+
+import TorchButton from './TorchButton';
+
+import ScanResult from './ScanResult';
+
+import Notice from './Notice';
+
+function BarcodeScanner({
+
+    onDetectar,
+
+    mostrarResultado = true,
+
+    cerrarAlDetectar = false
+
+}: BarcodeScannerProps) {
+
+    const scanner = useBarcodeScanner();
+
+
+    const ultimoResultado =
+        useRef<Resultado | null>(null);
+
+    const cierrePendiente =
+        useRef(false);
+
+
+    // ENTREGAR RESULTADO AL COMPONENTE PADRE
+
+    useEffect(() => {
+
+        const resultado = scanner.resultado;
+
+        if (!resultado) return;
+
+        if (ultimoResultado.current === resultado) return;
+
+
+        ultimoResultado.current = resultado;
+
+
+        if (cerrarAlDetectar) {
+
+            cierrePendiente.current = true;
+
+        }
+
+
+        onDetectar?.(resultado);
+
+    }, [
+
+        scanner.resultado,
+
+        onDetectar,
+
+        cerrarAlDetectar
+
+    ]);
+
+
+    // CERRAR AUTOMÃTICAMENTE LA CÃMARA
+
+    useEffect(() => {
+
+        if (scanner.estado === 'inactivo') {
+
+            cierrePendiente.current = false;
+
+            return;
+
+        }
+
+
+        if (!cierrePendiente.current) return;
+
+        if (scanner.estado !== 'activo') return;
+
+
+        cierrePendiente.current = false;
+
+        void scanner.cerrarEscaner();
+
+    }, [
+
+        scanner.estado,
+
+        scanner.resultado,
+
+        scanner.cerrarEscaner
+
+    ]);
+
+
+    // COPIAR RESULTADO
+
+    const copiarResultado = async () => {
+
+        if (!scanner.resultado) return;
+
+
+        try {
+
+            await copiarTexto(
+                scanner.resultado.valor
+            );
+
+        } catch (e) {
+
+            console.error(
+                'Error al copiar:',
+                e
+            );
+
+        }
+
+    };
+
+
+    // COMPROBAR PLATAFORMA
+
+    if (!isNativePlatform) {
+
+        return (
+
+            <Notice>
+
+                <p>
+                    Este escÃ¡ner solo funciona dentro
+                    de la aplicaciÃ³n nativa.
+                </p>
+
+            </Notice>
+
+        );
+
+    }
+
+
+    // INTERFAZ DEL ESCÃNER
+
+    return (
+
+        <section className="barcode-scanner">
+
+            <Scanner
+
+                estado={scanner.estado}
+
+                visorRef={scanner.visorRef}
+
+            />
+
+
+            <ScannerActions
+
+                estado={scanner.estado}
+
+                onAbrir={scanner.abrirEscaner}
+
+                onCerrar={scanner.cerrarEscaner}
+
+            />
+
+
+            {scanner.permisoDenegado && (
+
+                <Notice>
+
+                    <p>
+                        La aplicaciÃ³n necesita permiso
+                        para acceder a la cÃ¡mara.
+                    </p>
+
+                    <button
+
+                        type="button"
+
+                        className="btn"
+
+                        onClick={scanner.abrirAjustes}
+
+                    >
+
+                        Abrir ajustes
+
+                    </button>
+
+                </Notice>
+
+            )}
+
+
+            {scanner.error && (
+
+                <Notice variant="error">
+
+                    {scanner.error}
+
+                </Notice>
+
+            )}
+
+
+            {scanner.escaneando && (
+
+                <section className="scanner-controls">
+
+                    <ZoomControl
+
+                        rango={scanner.rango}
+
+                        zoom={scanner.zoom}
+
+                        porcentajeZoom={scanner.porcentajeZoom}
+
+                        onChange={scanner.cambiarZoom}
+
+                    />
+
+
+                    {scanner.tieneLinterna && (
+
+                        <TorchButton
+
+                            activa={scanner.linterna}
+
+                            onToggle={scanner.alternarLinterna}
+
+                        />
+
+                    )}
+
+                </section>
+
+            )}
+
+
+            {mostrarResultado && (
+
+                <ScanResult
+
+                    resultado={scanner.resultado}
+
+                    onCopy={copiarResultado}
+
+                />
+
+            )}
+
+        </section>
+
+    );
+
+}
+
+export default BarcodeScanner;
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\components\Scanner\Notice.tsx
+==================================================
+
+
+import type { ReactNode } from "react";
+
+interface Props {
+  children: ReactNode;
+  variant?: "default" | "error";
+}
+
+function Notice({
+  children,
+  variant = "default",
+}: Props) {
+  return (
+    <section className={`notice notice--${variant}`}>
+      {children}
+    </section>
+  );
+}
+
+export default Notice;
+
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\components\Scanner\Scanner.tsx
+==================================================
+
+import type { Ref } from 'react';
+
+import type {
+    EstadoEscaner
+} from '@/types/scanner.types';
+
+
+interface ScannerProps {
+
+    estado: EstadoEscaner;
+
+    visorRef: Ref<HTMLElement>;
+
+}
+
+
+const MENSAJES_ESTADO: Record<EstadoEscaner, string> = {
+
+    inactivo: 'CÃ¡mara desactivada',
+
+    iniciando: 'Iniciando cÃ¡mara...',
+
+    activo: 'CÃ¡mara activa',
+
+    cerrando: 'Cerrando cÃ¡mara...'
+
+};
+
+
+function Scanner({
+
+    estado,
+
+    visorRef
+
+}: ScannerProps) {
+
+    const activo = estado === 'activo';
+
+
+    return (
+
+        <section
+
+            ref={visorRef}
+
+            className={
+                activo
+                    ? 'scanner scanner--active'
+                    : 'scanner scanner--inactive'
+            }
+
+            aria-label="Visor de la cÃ¡mara"
+
+        >
+
+            {!activo && (
+
+                <p>{MENSAJES_ESTADO[estado]}</p>
+
+            )}
+
+        </section>
+
+    );
+
+}
+
+export default Scanner;
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\components\Scanner\ScannerActions.tsx
+==================================================
+
+import type {
+    EstadoEscaner
+} from '@/types/scanner.types';
+
+
+interface ScannerActionsProps {
+
+    estado: EstadoEscaner;
+
+    onAbrir: () => void;
+
+    onCerrar: () => void;
+
+}
+
+
+function ScannerActions({
+    estado,
+    onAbrir,
+    onCerrar
+}: ScannerActionsProps) {
+
+    const activo = estado === 'activo';
+
+    const ocupado =
+        estado === 'iniciando' ||
+        estado === 'cerrando';
+
+
+    return (
+
+        <section className="scanner-actions">
+
+            <button
+                type="button"
+                className={
+                    activo
+                        ? 'btn btn--danger'
+                        : 'btn'
+                }
+                disabled={ocupado}
+                onClick={activo ? onCerrar : onAbrir}
+            >
+
+                {estado === 'iniciando'
+                    ? 'Iniciando...'
+                    : estado === 'cerrando'
+                        ? 'Cerrando...'
+                        : activo
+                            ? 'Cerrar escÃ¡ner'
+                            : 'Abrir escÃ¡ner'
+                }
+
+            </button>
+
+        </section>
+
+    );
+}
+
+export default ScannerActions;
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\components\Scanner\ScanResult.tsx
+==================================================
+
+
+import type { Resultado } from "@/types/scanner.types";
+
+// import "../../assets/scss/components/_result.scss";
+
+interface Props {
+  resultado: Resultado | null;
+  onCopy: () => void;
+}
+
+function ScanResult({ resultado, onCopy }: Props) {
+  return (
+    <section className="result">
+      {resultado ? (
+        <>
+          <span className="result__format">
+            {resultado.formato.replace("_", " ")}
+          </span>
+
+          <pre className="result__value">
+            {resultado.valor}
+          </pre>
+
+          <button className="btn" onClick={onCopy}>
+            Copiar
+          </button>
+        </>
+      ) : (
+        <p className="result__empty">
+          TodavÃ­a no has escaneado nada.
+        </p>
+      )}
+    </section>
+  );
+}
+
+export default ScanResult;
+
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\components\Scanner\TorchButton.tsx
+==================================================
+
+interface Props {
+
+    activa: boolean
+    onToggle: () => void
+}
+
+
+function TorchButton({
+
+    activa,
+    onToggle
+
+}: Props) {
+
+    return (
+
+        <button
+
+            type="button"
+
+            className={
+                activa
+                    ? 'torch torch--active'
+                    : 'torch'
+            }
+
+            aria-pressed={activa}
+
+            onClick={onToggle}
+
+        >
+
+            {activa
+                ? 'Apagar linterna'
+                : 'Encender linterna'
+            }
+
+        </button>
+
+    )
+}
+
+
+export default TorchButton
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\components\Scanner\ZoomControl.tsx
+==================================================
+
+
+import type { RangoZoom } from "@/types/scanner.types";
+
+// import "../../assets/scss/components/_zoom.scss";
+
+interface Props {
+  rango: RangoZoom | null;
+  zoom: number;
+  porcentajeZoom: number;
+  onChange: (valor: number) => void;
+}
+
+function ZoomControl({
+  rango,
+  zoom,
+  porcentajeZoom,
+  onChange,
+}: Props) {
+  return (
+    <section className="zoom">
+      <div className="zoom__head">
+        <label htmlFor="zoom">Zoom</label>
+
+        <span className="zoom__value">
+          {rango ? `${zoom.toFixed(1)}x` : "â€”"}
+        </span>
+      </div>
+
+      <input
+        id="zoom"
+        className="zoom__input"
+        type="range"
+        min={rango?.min ?? 1}
+        max={rango?.max ?? 5}
+        step={0.1}
+        value={zoom}
+        disabled={!rango}
+        style={{
+          "--pct": `${porcentajeZoom}%`,
+        } as React.CSSProperties}
+        onChange={(e) => onChange(Number(e.target.value))}
+      />
+
+      {!rango && (
+        <p className="zoom__note">
+          Zoom no disponible en este dispositivo.
+        </p>
+      )}
+    </section>
+  );
+}
+
+export default ZoomControl;
+
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\context\auth.context.ts
+==================================================
+
+import { createContext } from 'react'
+import type { AuthUser } from '@/types/auth.types'
+
+export interface AuthContextValue {
+  user: AuthUser | null
+  loading: boolean
+  obtenerPerfil: () => Promise<void>
+  logout: () => Promise<void>
+}
+
+export const AuthContext = createContext<AuthContextValue | null>(null)
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\context\AuthProvider.tsx
+==================================================
+
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import type { ReactNode } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { AuthContext } from '@/context/auth.context'
+import { logoutAPI, obtenerPerfilAPI } from '@/services/auth.service'
+import type { AuthUser } from '@/types/auth.types'
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+    const navigate = useNavigate()
+    const [user, setUser] = useState<AuthUser | null>(null)
+    const [loading, setLoading] = useState(true)
+
+    const obtenerPerfil = useCallback(async () => {
+        try {
+            setUser(await obtenerPerfilAPI())
+        } catch {
+            setUser(null) // sin sesiÃ³n vÃ¡lida
+        } finally {
+            setLoading(false)
+        }
+    }, [])
+
+    const logout = useCallback(async () => {
+        try {
+            await logoutAPI()
+            setUser(null)
+            navigate('/')
+        } catch (error) {
+            console.error('Error al cerrar sesiÃ³n:', error)
+        }
+    }, [navigate])
+
+    // Se carga el perfil una sola vez al arrancar la app
+    useEffect(() => {
+        void obtenerPerfil()
+    }, [obtenerPerfil])
+
+    const value = useMemo(
+        () => ({ user, loading, obtenerPerfil, logout }),
+        [user, loading, obtenerPerfil, logout],
+    )
+
+    return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\hooks\useAuth.ts
+==================================================
+
+import { useContext } from 'react'
+import { AuthContext } from '@/context/auth.context'
+
+export function useAuth() {
+    const ctx = useContext(AuthContext)
+    if (!ctx) throw new Error('useAuth debe usarse dentro de <AuthProvider>')
+    return ctx
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\hooks\useAuthActions.ts
+==================================================
+
+import { useCallback, useState } from 'react'
+import { isAxiosError } from 'axios'
+import { useNavigate } from 'react-router-dom'
+import { useAuth } from '@/hooks/useAuth'
+import {
+  adminDataAPI,
+  forgottenPassAPI,
+  logearseAPI,
+  registrarseAPI,
+} from '@/services/auth.service'
+import { getErrorMessage } from '@/utils/apiError'
+import type { LoginPayload, RegisterPayload } from '@/types/auth.types'
+
+export function useAuthActions() {
+    const navigate = useNavigate()
+    const { obtenerPerfil } = useAuth()
+
+    const [errorLogin, setErrorLogin] = useState('')
+    const [errorRegistro, setErrorRegistro] = useState('')
+    const [errorForgotten, setErrorForgotten] = useState('')
+    const [successForgotten, setSuccessForgotten] = useState('')
+    const [admin, setAdmin] = useState('')
+
+    const logearse = useCallback(
+        async (payload: LoginPayload) => {
+        setErrorLogin('')
+        try {
+            await logearseAPI(payload)
+            await obtenerPerfil() // actualiza el user compartido antes de navegar
+            navigate('/perfil')
+        } catch (error) {
+            setErrorLogin(getErrorMessage(error, 'Error inesperado al iniciar sesiÃ³n.'))
+        }
+        },
+        [navigate, obtenerPerfil],
+    )
+
+    const registrarse = useCallback(async (payload: RegisterPayload) => {
+        setErrorRegistro('')
+        try {
+            await registrarseAPI(payload)
+        } catch (error) {   
+            setErrorRegistro(getErrorMessage(error, 'Error inesperado al registrarse.'))
+        }
+    }, [])
+
+    const forgottenPass = useCallback(async (email: string) => {
+        setErrorForgotten('')
+        setSuccessForgotten('')
+        try {
+            const res = await forgottenPassAPI(email)
+            setSuccessForgotten(res.msg)
+        } catch (error) {
+            setErrorForgotten(getErrorMessage(error, 'Error inesperado al enviar el email.'))
+        }
+    }, [])
+
+    const adminData = useCallback(async () => {
+        try {
+            setAdmin(await adminDataAPI())
+        } catch (error) {
+            if (isAxiosError(error)) {
+                if (error.response?.status === 401) navigate('/')
+                if (error.response?.status === 403) navigate('/perfil')
+            }
+        }
+    }, [navigate])
+
+    return {
+        errorLogin,
+        errorRegistro,
+        errorForgotten,
+        successForgotten,
+        admin,
+        logearse,
+        registrarse,
+        forgottenPass,
+        adminData,
+    }
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\hooks\useBarcodeScanner.ts
+==================================================
+
+import { useEffect, useRef, useState } from 'react';
+
+import type { PluginListenerHandle } from '@capacitor/core';
+
+import type {
+    Resultado,
+    RangoZoom,
+    EstadoEscaner
+} from '../types/scanner.types';
+
+import { isNativePlatform } from '@/utils/scanner/platform';
+
+import {
+    obtenerDimensionesVisor
+} from '@/utils/scanner/cameraViewport';
+
+import {
+    comprobarPermisoCamara,
+    solicitarPermisoCamara,
+    iniciarEscaner,
+    detenerEscaner,
+    comprobarCamaraActiva,
+    escucharCodigos,
+    escucharErrores,
+    obtenerZoom,
+    establecerZoom,
+    comprobarLinterna,
+    establecerLinterna,
+    actualizarVisor
+} from '@/services/scanner/barcodeScanner.service';
+
+import {
+    prepararAudio,
+    reproducirPitido,
+    liberarAudio
+} from '../services/scanner/sound.service';
+
+
+export function useBarcodeScanner() {
+
+    // ESTADOS
+
+    const [estado, setEstado] =
+        useState<EstadoEscaner>('inactivo');
+
+    const [resultado, setResultado] =
+        useState<Resultado | null>(null);
+
+    const [error, setError] =
+        useState<string | null>(null);
+
+    const [permisoDenegado, setPermisoDenegado] =
+        useState(false);
+
+    const [rango, setRango] =
+        useState<RangoZoom | null>(null);
+
+    const [zoom, setZoom] =
+        useState(1);
+
+    const [tieneLinterna, setTieneLinterna] =
+        useState(false);
+
+    const [linterna, setLinterna] =
+        useState(false);
+
+
+    // REFERENCIAS
+
+    const visorRef = useRef<HTMLElement | null>(null);
+
+    const listeners = useRef<PluginListenerHandle[]>([]);
+
+    const ocupado = useRef(false);
+
+    const montado = useRef(true);
+
+    const sesion = useRef(0);
+
+    const estadoRef =
+        useRef<EstadoEscaner>('inactivo');
+
+    const ultimoCodigo =
+        useRef<Resultado | null>(null);
+
+
+    // ACTUALIZAR ESTADO
+
+    const actualizarEstado = (
+        nuevo: EstadoEscaner
+    ) => {
+
+        estadoRef.current = nuevo;
+
+        if (montado.current) {
+
+            setEstado(nuevo);
+
+        }
+
+    };
+
+
+    // LIBERAR RECURSOS
+
+    const liberarRecursos = async () => {
+
+        const registrados =
+            listeners.current.splice(0);
+
+        await Promise.allSettled(
+
+            registrados.map(
+                listener => listener.remove()
+            )
+
+        );
+
+
+        try {
+
+            const activa =
+                await comprobarCamaraActiva();
+
+            if (activa) {
+
+                await detenerEscaner();
+
+            }
+
+            document.documentElement.classList.remove(
+                'escaneando'
+            );
+
+        } finally {
+
+            ultimoCodigo.current = null;
+
+            await liberarAudio().catch(console.warn);
+
+        }
+
+    };
+
+
+    // ABRIR ESCÃNER
+
+    const abrirEscaner = async () => {
+
+        if (!isNativePlatform || ocupado.current) return;
+
+        if (estadoRef.current !== 'inactivo') return;
+
+
+        ocupado.current = true;
+
+        let inicioCorrecto = false;
+
+        const idSesion = ++sesion.current;
+
+
+        const vigente = () =>
+
+            montado.current &&
+            sesion.current === idSesion;
+
+
+        actualizarEstado('iniciando');
+
+        setError(null);
+
+        setPermisoDenegado(false);
+
+        setRango(null);
+
+        setZoom(1);
+
+        setTieneLinterna(false);
+
+        setLinterna(false);
+
+        ultimoCodigo.current = null;
+
+
+        try {
+
+            // PREPARAR SONIDO
+
+            try {
+
+                await prepararAudio();
+
+            } catch (e) {
+
+                console.warn(
+                    'Audio no disponible:',
+                    e
+                );
+
+            }
+
+
+            if (!vigente()) return;
+
+
+            // COMPROBAR PERMISOS
+
+            let permiso =
+                await comprobarPermisoCamara();
+
+            if (!vigente()) return;
+
+
+            if (permiso !== 'granted') {
+
+                permiso =
+                    await solicitarPermisoCamara();
+
+            }
+
+
+            if (!vigente()) return;
+
+
+            if (permiso !== 'granted') {
+
+                setPermisoDenegado(true);
+
+                return;
+
+            }
+
+
+            // ESCUCHAR CÃ“DIGOS
+
+            const listenerCodigos =
+                await escucharCodigos(({ barcodes }) => {
+
+                    if (!vigente()) return;
+
+                    const codigo = barcodes[0];
+
+                    if (!codigo?.value) return;
+
+
+                    if (
+
+                        ultimoCodigo.current?.valor === codigo.value &&
+
+                        ultimoCodigo.current?.formato === codigo.format
+
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    const nuevoResultado: Resultado = {
+
+                        valor: codigo.value,
+
+                        formato: codigo.format
+
+                    };
+
+
+                    ultimoCodigo.current = nuevoResultado;
+
+                    setResultado(nuevoResultado);
+
+
+                    try {
+
+                        reproducirPitido();
+
+                    } catch (e) {
+
+                        console.warn(
+                            'No se pudo reproducir el pitido:',
+                            e
+                        );
+
+                    }
+
+                });
+
+
+            listeners.current.push(listenerCodigos);
+
+
+            if (!vigente()) return;
+
+
+            // ESCUCHAR ERRORES
+
+            const listenerErrores =
+                await escucharErrores(({ message }) => {
+
+                    if (vigente()) {
+
+                        setError(message);
+
+                    }
+
+                });
+
+
+            listeners.current.push(listenerErrores);
+
+
+            if (!vigente()) return;
+
+
+            // OBTENER DIMENSIONES DEL VISOR
+
+            const visor = visorRef.current;
+
+            if (!visor) {
+
+                throw new Error(
+                    'No se ha encontrado el visor de la cÃ¡mara.'
+                );
+
+            }
+
+
+            const viewport =
+                obtenerDimensionesVisor(visor);
+
+
+            // ACTIVAR TRANSPARENCIA
+
+            document.documentElement.classList.add(
+                'escaneando'
+            );
+
+
+            // INICIAR CÃMARA DENTRO DEL VISOR
+
+            await iniciarEscaner(viewport);
+
+
+            if (!vigente()) return;
+
+
+            // OBTENER ZOOM
+
+            try {
+
+                const datosZoom =
+                    await obtenerZoom();
+
+                if (!vigente()) return;
+
+
+                if (datosZoom.max > datosZoom.min) {
+
+                    setRango({
+
+                        min: datosZoom.min,
+
+                        max: datosZoom.max
+
+                    });
+
+                    setZoom(datosZoom.current);
+
+                }
+
+            } catch (e) {
+
+                console.warn(
+                    'Zoom no disponible:',
+                    e
+                );
+
+            }
+
+
+            // COMPROBAR LINTERNA
+
+            try {
+
+                const disponible =
+                    await comprobarLinterna();
+
+                if (!vigente()) return;
+
+                setTieneLinterna(disponible);
+
+            } catch (e) {
+
+                console.warn(
+                    'Linterna no disponible:',
+                    e
+                );
+
+            }
+
+
+            // CÃMARA ACTIVA
+
+            if (vigente()) {
+
+                actualizarEstado('activo');
+
+                inicioCorrecto = true;
+
+            }
+
+        } catch (e) {
+
+            if (vigente()) {
+
+                setError(
+                    e instanceof Error
+                        ? e.message
+                        : String(e)
+                );
+
+            }
+
+        } finally {
+
+            if (!inicioCorrecto || !vigente()) {
+
+                try {
+
+                    await liberarRecursos();
+
+                    actualizarEstado('inactivo');
+
+                } catch (e) {
+
+                    actualizarEstado('activo');
+
+                    if (montado.current) {
+
+                        setError(
+                            e instanceof Error
+                                ? e.message
+                                : String(e)
+                        );
+
+                    }
+
+                }
+
+            }
+
+            ocupado.current = false;
+
+        }
+
+    };
+
+
+    // CERRAR ESCÃNER
+
+    const cerrarEscaner = async () => {
+
+        if (ocupado.current) return;
+
+        if (estadoRef.current !== 'activo') return;
+
+
+        ocupado.current = true;
+
+        sesion.current++;
+
+
+        actualizarEstado('cerrando');
+
+
+        try {
+
+            await liberarRecursos();
+
+
+            if (montado.current) {
+
+                setLinterna(false);
+
+                setTieneLinterna(false);
+
+                setRango(null);
+
+                setZoom(1);
+
+            }
+
+
+            actualizarEstado('inactivo');
+
+        } catch (e) {
+
+            if (montado.current) {
+
+                setError(
+                    e instanceof Error
+                        ? e.message
+                        : String(e)
+                );
+
+            }
+
+            actualizarEstado('activo');
+
+        } finally {
+
+            ocupado.current = false;
+
+        }
+
+    };
+
+
+    // CAMBIAR ZOOM
+
+    const cambiarZoom = async (
+        valor: number
+    ) => {
+
+        if (estadoRef.current !== 'activo') return;
+
+
+        const idSesion = sesion.current;
+
+
+        try {
+
+            await establecerZoom(valor);
+
+
+            if (
+
+                montado.current &&
+
+                sesion.current === idSesion
+
+            ) {
+
+                setZoom(valor);
+
+            }
+
+        } catch (e) {
+
+            if (
+
+                montado.current &&
+
+                sesion.current === idSesion
+
+            ) {
+
+                setError(String(e));
+
+            }
+
+        }
+
+    };
+
+
+    // ALTERNAR LINTERNA
+
+    const alternarLinterna = async () => {
+
+        if (
+
+            estadoRef.current !== 'activo' ||
+
+            !tieneLinterna
+
+        ) return;
+
+
+        const idSesion = sesion.current;
+
+
+        try {
+
+            const nuevoEstado = !linterna;
+
+            await establecerLinterna(nuevoEstado);
+
+
+            if (
+
+                montado.current &&
+
+                sesion.current === idSesion
+
+            ) {
+
+                setLinterna(nuevoEstado);
+
+            }
+
+        } catch (e) {
+
+            if (
+
+                montado.current &&
+
+                sesion.current === idSesion
+
+            ) {
+
+                setError(String(e));
+
+            }
+
+        }
+
+    };
+
+
+    // ABRIR AJUSTES
+
+    const abrirAjustes = async () => {
+
+        try {
+
+            const permiso =
+                await solicitarPermisoCamara();
+
+
+            if (montado.current) {
+
+                setPermisoDenegado(
+                    permiso !== 'granted'
+                );
+
+            }
+
+        } catch (e) {
+
+            if (montado.current) {
+
+                setError(String(e));
+
+            }
+
+        }
+
+    };
+
+
+    // SINCRONIZAR POSICIÃ“N Y TAMAÃ‘O DEL VISOR
+
+    useEffect(() => {
+
+        if (estado !== 'activo') return;
+
+        if (!isNativePlatform) return;
+
+
+        const visor = visorRef.current;
+
+        if (!visor) return;
+
+
+        const idSesion = sesion.current;
+
+        let frame = 0;
+
+        let actualizando = false;
+
+        let pendiente = false;
+
+        let cancelado = false;
+
+
+        const vigente = () =>
+
+            !cancelado &&
+
+            montado.current &&
+
+            sesion.current === idSesion &&
+
+            estadoRef.current === 'activo';
+
+
+        const sincronizar = async () => {
+
+            if (!vigente()) return;
+
+
+            if (actualizando) {
+
+                pendiente = true;
+
+                return;
+
+            }
+
+
+            actualizando = true;
+
+
+            try {
+
+                const viewport =
+                    obtenerDimensionesVisor(visor);
+
+
+                await actualizarVisor(viewport);
+
+            } catch (e) {
+
+                if (vigente()) {
+
+                    console.warn(
+                        'Error al actualizar el visor:',
+                        e
+                    );
+
+                }
+
+            } finally {
+
+                actualizando = false;
+
+
+                if (pendiente && vigente()) {
+
+                    pendiente = false;
+
+                    programarActualizacion();
+
+                }
+
+            }
+
+        };
+
+
+        const programarActualizacion = () => {
+
+            if (!vigente()) return;
+
+
+            cancelAnimationFrame(frame);
+
+
+            frame = requestAnimationFrame(() => {
+
+                void sincronizar();
+
+            });
+
+        };
+
+
+        // DETECTAR CAMBIOS DE TAMAÃ‘O
+
+        const observer = new ResizeObserver(
+            programarActualizacion
+        );
+
+        observer.observe(visor);
+
+
+        // DETECTAR CAMBIOS DE PANTALLA
+
+        window.addEventListener(
+            'resize',
+            programarActualizacion
+        );
+
+
+        // DETECTAR DESPLAZAMIENTO
+
+        window.addEventListener(
+            'scroll',
+            programarActualizacion,
+            true
+        );
+
+
+        // DETECTAR CAMBIOS DEL ÃREA VISIBLE
+
+        window.visualViewport?.addEventListener(
+            'resize',
+            programarActualizacion
+        );
+
+        window.visualViewport?.addEventListener(
+            'scroll',
+            programarActualizacion
+        );
+
+
+        programarActualizacion();
+
+
+        // LIMPIAR OBSERVADORES Y EVENTOS
+
+        return () => {
+
+            cancelado = true;
+
+            observer.disconnect();
+
+            cancelAnimationFrame(frame);
+
+
+            window.removeEventListener(
+                'resize',
+                programarActualizacion
+            );
+
+
+            window.removeEventListener(
+                'scroll',
+                programarActualizacion,
+                true
+            );
+
+
+            window.visualViewport?.removeEventListener(
+                'resize',
+                programarActualizacion
+            );
+
+
+            window.visualViewport?.removeEventListener(
+                'scroll',
+                programarActualizacion
+            );
+
+        };
+
+    }, [estado]);
+
+
+    // CICLO DE VIDA DEL COMPONENTE
+
+    useEffect(() => {
+
+        montado.current = true;
+
+
+        return () => {
+
+            montado.current = false;
+
+            sesion.current++;
+
+
+            if (
+
+                isNativePlatform &&
+
+                !ocupado.current &&
+
+                estadoRef.current !== 'inactivo'
+
+            ) {
+
+                void liberarRecursos().catch(console.error);
+
+            }
+
+        };
+
+    }, []);
+
+
+    // ESTADOS DERIVADOS
+
+    const escaneando =
+        estado === 'activo';
+
+    const iniciando =
+        estado === 'iniciando';
+
+    const cerrando =
+        estado === 'cerrando';
+
+
+    const porcentajeZoom =
+
+        rango && rango.max > rango.min
+
+            ? (
+                (zoom - rango.min) /
+                (rango.max - rango.min)
+            ) * 100
+
+            : 0;
+
+
+    // EXPORTAR FUNCIONALIDADES
+
+    return {
+
+        visorRef,
+
+        estado,
+
+        escaneando,
+
+        iniciando,
+
+        cerrando,
+
+        resultado,
+
+        error,
+
+        permisoDenegado,
+
+        rango,
+
+        zoom,
+
+        porcentajeZoom,
+
+        tieneLinterna,
+
+        linterna,
+
+        abrirEscaner,
+
+        cerrarEscaner,
+
+        cambiarZoom,
+
+        alternarLinterna,
+
+        abrirAjustes
+
+    };
+
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\hooks\useInventory.ts
+==================================================
+
+import { useState, useEffect } from 'react'
+
+import type { 
+    Stock, 
+    CreateArticuloDTO, 
+    FormularioArticulo, 
+    ModoFormulario, 
+    ModoImport,
+    ResultadoImportacion
+} from '@/types/inventory.types'
+
+import { 
+    obtenerInventario,
+    agregarArticulo,
+    actualizarArticulo,
+    eliminarArticulo
+
+} from '@/services/inventory.service'
+
+import { generarExcel } from '@/services/excel.service'
+import { guardarArchivo } from '@/services/file.service'
+import { leerExcel } from '@/services/excel.service'
+
+import {
+    importarArticulos as importarArticulosAPI
+} from '@/services/inventory.service'
+
+const FORMULARIO_INICIAL: FormularioArticulo = {
+    ubicacion: '',
+    section: '',
+    codigo: '',
+    cantidad: '',
+    formato: '',
+    estado_etiqueta: false,
+}
+
+
+export const useInventario = () => {
+    const [inventario, setInventario] = useState<Stock[]>([])
+    const [loading, setLoading] = useState<boolean>(true)
+    const [error, setError] = useState<string | null>(null)
+    const [progresoImportacion, setProgresoImportacion] = useState(0)
+    const cargarInventario = async () => {
+        try {
+            setLoading(true)
+            setError(null)
+
+            const data = await obtenerInventario()
+
+            setInventario(data)
+
+        } catch (error) {
+            console.error(error)
+            setError('No se pudo obtener el inventario')
+
+        } finally {
+            setLoading(false)
+        }
+    }
+
+    useEffect(() => {
+        cargarInventario()
+    }, [])
+
+
+    // ===== FORMULARIO (nuevo) =====
+    const [form, setForm] = useState<FormularioArticulo>(FORMULARIO_INICIAL)
+    const [idSeleccionado, setIdSeleccionado] = useState<number | null>(null)
+    const [formAbierto, setFormAbierto] = useState<boolean>(false)
+    const [guardando, setGuardando] = useState<boolean>(false)
+    const [errorForm, setErrorForm] = useState<string | null>(null)
+
+    // El "modoFormularioNews", pero calculado
+    
+    const modo: ModoFormulario = idSeleccionado === null ? 'Crear' : 'Editar'
+
+    // El v-model de vue
+    const handleChange = <K extends keyof FormularioArticulo>(
+        campo: K,
+        valor: FormularioArticulo[K]
+    ) => {
+        setForm(prev => ({ ...prev, [campo]: valor }))
+    }
+
+    const resetFormulario = () => {
+        setForm(FORMULARIO_INICIAL)
+        setIdSeleccionado(null)
+        setErrorForm(null)
+    }
+
+    const abrirCrear = () => {
+        resetFormulario()
+        setFormAbierto(true)
+    }
+
+    // tu editarFNoticia
+    const abrirEditar = (articulo: Stock) => {
+        setForm({
+            ubicacion: articulo.ubicacion,
+            section: articulo.section ?? '',
+            codigo: articulo.codigo,
+            cantidad: String(articulo.cantidad),
+            formato: articulo.formato ?? '',
+            estado_etiqueta: articulo.estado_etiqueta
+        })
+        setIdSeleccionado(articulo.id)
+        setErrorForm(null)
+        setFormAbierto(true)
+    }
+
+    //Modo de abrir y cerrar formulario
+
+    const cerrarFormulario = () => {
+        resetFormulario()
+        setFormAbierto(false)
+    }
+
+    const enviarFormulario = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault()
+
+        const ubicacion = form.ubicacion.trim()
+        const codigo = form.codigo.trim()
+
+        if (!ubicacion || !codigo) {
+            setErrorForm('CÃ³digo y ubicaciÃ³n son obligatorios')
+            return
+        }
+
+        const articulo: CreateArticuloDTO = {
+            ubicacion,
+            codigo,
+            section: form.section.trim() || null,
+            formato: form.formato.trim() || null,
+            estado_etiqueta: form.estado_etiqueta,
+            ...(form.cantidad !== '' && { cantidad: Number(form.cantidad) })
+
+        }
+
+        try {
+            setGuardando(true)
+            setErrorForm(null)
+
+            if (idSeleccionado === null) {
+                await agregarArticulo(articulo)                       // Crear
+            } else {
+                await actualizarArticulo(idSeleccionado, articulo)    // Editar
+            }
+
+            cerrarFormulario()
+            await cargarInventario()
+
+        } catch (err) {
+            console.error(err)
+            setErrorForm(err instanceof Error ? err.message : 'No se pudo guardar el artÃ­culo')
+
+        } finally {
+            setGuardando(false)
+        }
+    }
+
+    const borrarArticulo = async (articulo: Stock) => {
+        if (!window.confirm(`Â¿Eliminar el artÃ­culo ${articulo.codigo}?`)) return
+
+        try {
+            await eliminarArticulo(articulo.id)
+            await cargarInventario()
+        } catch (err) {
+            console.error(err)
+            setError(err instanceof Error ? err.message : 'No se pudo eliminar el artÃ­culo')
+        }
+    }
+
+    // ===== EXCEL =====
+    const [errorExcel, setErrorExcel] = useState<string | null>(null)
+    const [importando, setImportando] = useState(false)
+
+
+    const exportarExcel = async (articulos: Stock[]) => {
+        try {
+            setErrorExcel(null)
+            const fecha = new Date().toISOString().slice(0, 10)
+            await guardarArchivo(`inventario-${fecha}.xlsx`, generarExcel(articulos))
+        } catch (err) {
+            console.error(err)
+            setErrorExcel('No se pudo exportar el Excel')
+        }
+    }
+
+    const importarExcel = async (
+        archivo: File,
+        modo: ModoImport
+    ): Promise<ResultadoImportacion | null> => {
+
+        try {
+            setImportando(true)
+            setErrorExcel(null)
+            setProgresoImportacion(0)
+
+            const articulos = await leerExcel(archivo)
+
+            const resultado = await importarArticulosAPI(
+                articulos,
+                modo,
+                (procesados, total) => {
+                    setProgresoImportacion(
+                        Math.round((procesados / total) * 100)
+                    )
+                }
+            )
+
+            await cargarInventario()
+
+            return resultado
+
+        } catch (err) {
+            console.error(err)
+
+            setErrorExcel(
+                err instanceof Error
+                    ? err.message
+                    : 'No se pudo importar el Excel'
+            )
+
+            return null
+
+        } finally {
+            setImportando(false)
+        }
+    }
+
+    return {
+        inventario,
+        loading,
+        error,
+        cargarInventario,
+        form,
+        modo,
+        formAbierto,
+        guardando,
+        errorForm,
+        handleChange,
+        abrirCrear,
+        abrirEditar,
+        cerrarFormulario,
+        enviarFormulario,
+        borrarArticulo,
+        exportarExcel,
+        errorExcel,
+        importarExcel,
+        importando,
+        progresoImportacion
+    }
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\hooks\useInventoryFilters.ts
+==================================================
+
+import { useState, useMemo } from 'react'
+
+import type { Stock } from '@/types/inventory.types'
+
+const normalizar = (texto: string) =>
+    texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+
+export const useInventarioFiltros = (inventario: Stock[]) => {
+    const [busqueda, setBusqueda] = useState('')
+
+    const inventarioFiltrado = useMemo(() => {
+        const terminos = normalizar(busqueda).split(' ').filter(Boolean)
+        if (terminos.length === 0) return inventario
+
+        return inventario.filter(articulo => {
+            const textoBuscable = normalizar([
+                articulo.codigo,
+                articulo.ubicacion,
+                articulo.section,
+                articulo.formato,
+                String(articulo.cantidad),
+                articulo.estado_etiqueta ? 'buen estado' : 'mal estado'
+            ].filter(Boolean).join(' '))
+
+            return terminos.every(t => textoBuscable.includes(t))
+        })
+    }, [inventario, busqueda])
+
+    return { busqueda, setBusqueda, inventarioFiltrado }
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\hooks\usePermissions.ts
+==================================================
+
+import { useCallback, useState } from 'react'
+import {
+  obtenerPermissions,
+  crearPermissions,
+  editarPermission,
+  eliminarPermission,
+} from '@/services/permissions.service'
+import type { permisos as Permiso } from '@/types/permisos.type'
+
+export function usePermissions() {
+    const [permisos, setPermisos] = useState<Permiso[]>([])
+    const [nombrePermiso, setNombrePermiso] = useState('')
+    const [idPermissionSeleccionado, setIdPermissionSeleccionado] = useState<number | null>(null)
+
+    // Derivado: si hay un id seleccionado estamos editando, si no, creando
+    const modoFormularioPermissions: 'crear' | 'editar' =
+        idPermissionSeleccionado === null ? 'crear' : 'editar'
+
+    const resetPermissionFormulario = useCallback(() => {
+        setNombrePermiso('')
+        setIdPermissionSeleccionado(null)
+    }, [])
+
+    const obtenerFPermissions = useCallback(async () => {
+        try {
+            setPermisos(await obtenerPermissions())
+        } catch (error) {
+            console.error('Error no se obtuvieron los permisos', error)
+        }
+    }, [])
+
+    const creaFPermissions = useCallback(async () => {
+        const payload = { nombre: nombrePermiso }
+        try {
+            if (idPermissionSeleccionado === null) {
+                const creado = await crearPermissions(payload)
+                setPermisos((prev) => [...prev, creado])
+            } else {
+                const editado = await editarPermission(idPermissionSeleccionado, payload)
+                setPermisos((prev) =>
+                prev.map((p) => (p.id_permission === idPermissionSeleccionado ? editado : p)),
+                )
+            }
+            resetPermissionFormulario()
+        } catch (error) {
+            console.error('Error al guardar permiso', error)
+        }
+    }, [nombrePermiso, idPermissionSeleccionado, resetPermissionFormulario])
+
+    const editarFPermissions = useCallback((permiso: Permiso) => {
+        setNombrePermiso(permiso.nombre)
+        setIdPermissionSeleccionado(permiso.id_permission)
+    }, [])
+
+    const eliminarFPermissions = useCallback(
+        async (idPermission: number) => {
+            if (!confirm('Â¿Seguro que quieres eliminar este permiso?')) return
+            try {
+                await eliminarPermission(idPermission)
+                setPermisos((prev) => prev.filter((p) => p.id_permission !== idPermission))
+                if (idPermission === idPermissionSeleccionado) resetPermissionFormulario()
+            } catch (error) {
+                console.error('Error al eliminar permiso', error)
+                alert('No se pudo eliminar el permiso')
+            }
+        },
+        [idPermissionSeleccionado, resetPermissionFormulario],
+    )
+
+    return {
+        permisos,
+        nombrePermiso,
+        setNombrePermiso,
+        modoFormularioPermissions,
+        obtenerFPermissions,
+        creaFPermissions,
+        editarFPermissions,
+        eliminarFPermissions,
+        resetPermissionFormulario,
+    }
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\hooks\useRecoveryPass.ts
+==================================================
+
+import { useCallback, useState } from 'react'
+import { isAxiosError } from 'axios'
+import { recoveryPassAPI } from '@/services/recoveryPass.service'
+import type { RecoveryPassPayload } from '@/types/recoveryPass.types'
+
+interface ApiErrorBody {
+    msg?: string
+    errors?: { msg: string }[]
+}
+
+const getErrorMessage = (error: unknown): string => {
+    if (isAxiosError<ApiErrorBody>(error)) {
+        const body = error.response?.data
+        if (body?.errors?.length) return body.errors.map((e) => e.msg).join(', ')
+        if (body?.msg) return body.msg
+    }
+    return 'Error inesperado al recuperar la contraseÃ±a.'
+}
+
+export function useRecoveryPass(token: string) {
+    const [errorRecovery, setErrorRecovery] = useState('')
+    const [successRecovery, setSuccessRecovery] = useState('')
+
+    const recoveryPass = useCallback(
+        async (payload: RecoveryPassPayload) => {
+        setErrorRecovery('')
+        setSuccessRecovery('')
+        try {
+            const recovery = await recoveryPassAPI(token, payload)
+            setSuccessRecovery(recovery.msg)
+        } catch (error) {
+            setErrorRecovery(getErrorMessage(error))
+        }
+        },
+        [token],
+    )
+
+    return { recoveryPass, errorRecovery, successRecovery }
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\hooks\useRoles.ts
+==================================================
+
+import { useCallback, useState } from 'react'
+import {
+    obtenerRoles,
+    crearRoles,
+    editarRoles,
+    eliminarRoles,
+} from '@/services/roles.service'
+import type { roles as Rol } from '@/types/roles.type'
+
+export function useRoles() {
+    const [roles, setRoles] = useState<Rol[]>([])
+    const [nombreRoles, setNombreRoles] = useState('')
+    const [idRolesSeleccionado, setIdRolesSeleccionado] = useState<number | null>(null)
+
+    // Derivado: si hay un id seleccionado estamos editando, si no, creando
+    const modoFormularioRoles: 'crear' | 'editar' =
+        idRolesSeleccionado === null ? 'crear' : 'editar'
+
+    const resetRolesFormulario = useCallback(() => {
+        setNombreRoles('')
+        setIdRolesSeleccionado(null)
+    }, [])
+
+    const obtenerFRoles = useCallback(async () => {
+        try {
+            setRoles(await obtenerRoles())
+        } catch (error) {
+            console.error('Error no se obtuvieron los roles', error)
+        }
+    }, [])
+
+    const creaFRol = useCallback(async () => {
+        const payload = { rol_name: nombreRoles }
+        try {
+            if (idRolesSeleccionado === null) {
+                const creado = await crearRoles(payload)
+                setRoles((prev) => [...prev, creado])
+            } else {
+                const editado = await editarRoles(idRolesSeleccionado, payload)
+                setRoles((prev) => prev.map((r) => (r.id_rol === idRolesSeleccionado ? editado : r)))
+            }
+            resetRolesFormulario()
+        } catch (error) {
+            console.error('Error al guardar rol', error)
+        }
+    }, [nombreRoles, idRolesSeleccionado, resetRolesFormulario])
+
+    const editarFRol = useCallback((rol: Rol) => {
+        setNombreRoles(rol.rol_name)
+        setIdRolesSeleccionado(rol.id_rol)
+    }, [])
+
+    const eliminarFRol = useCallback(
+        async (idRol: number) => {
+            if (!confirm('Â¿Seguro que quieres eliminar este rol?')) return
+            try {
+                await eliminarRoles(idRol)
+                setRoles((prev) => prev.filter((r) => r.id_rol !== idRol))
+                if (idRol === idRolesSeleccionado) resetRolesFormulario()
+            } catch (error) {
+                console.error('Error al eliminar rol', error)
+                alert('No se pudo eliminar el rol')
+            }
+        },
+        [idRolesSeleccionado, resetRolesFormulario],
+    )
+
+    return {
+        roles,
+        nombreRoles,
+        setNombreRoles,
+        modoFormularioRoles,
+        obtenerFRoles,
+        creaFRol,
+        editarFRol,
+        eliminarFRol,
+        resetRolesFormulario,
+    }
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\hooks\useRolesPermissions.ts
+==================================================
+
+import { useCallback, useState } from 'react'
+import {
+    obtenerRolesPermissions,
+    crearRolePermission,
+    eliminarRolePermission,
+} from '@/services/rolesPermissions.service'
+import type { rolesPermissions as RolPermiso } from '@/types/rolesPermissions.type'
+
+export function useRolesPermissions() {
+    const [rolesPermissions, setRolesPermissions] = useState<RolPermiso[]>([])
+    const [inputIDRoles, setInputIDRoles] = useState<number | null>(null)
+    const [inputIDPermissions, setInputIDPermissions] = useState<number | null>(null)
+
+    const resetRolesPermissionsFormulario = useCallback(() => {
+        setInputIDRoles(null)
+        setInputIDPermissions(null)
+    }, [])
+
+    const obtenerFRolesPermissions = useCallback(async () => {
+        try {
+            setRolesPermissions(await obtenerRolesPermissions())
+        } catch (error) {
+            console.error('Error no se obtuvieron las relaciones rol-permiso', error)
+        }
+    }, [])
+
+    const creaFRolePermission = useCallback(async () => {
+        if (inputIDRoles === null || inputIDPermissions === null) {
+            console.error('Falta seleccionar rol o permiso')
+            return
+        }
+        try {
+            const creado = await crearRolePermission({
+                idRol: inputIDRoles,
+                idPermission: inputIDPermissions,
+            })
+            setRolesPermissions((prev) => [...prev, creado])
+            resetRolesPermissionsFormulario()
+        } catch (error) {
+            console.error('Error al crear la relaciÃ³n rol-permiso', error)
+        }
+    }, [inputIDRoles, inputIDPermissions, resetRolesPermissionsFormulario])
+
+    const eliminarFRolePermission = useCallback(async (idRol: number, idPermission: number) => {
+        if (!confirm('Â¿Seguro que quieres eliminar este permiso del rol?')) return
+        try {
+            await eliminarRolePermission(idRol, idPermission)
+            setRolesPermissions((prev) =>
+                prev.filter((rp) => !(rp.id_rol === idRol && rp.id_permission === idPermission)),
+            )
+        } catch (error) {
+            console.error('Error al eliminar la relaciÃ³n rol-permiso', error)
+            alert('No se pudo eliminar el permiso del rol')
+        }
+    }, [])
+
+    return {
+        rolesPermissions,
+        inputIDRoles,
+        setInputIDRoles,
+        inputIDPermissions,
+        setInputIDPermissions,
+        obtenerFRolesPermissions,
+        creaFRolePermission,
+        eliminarFRolePermission,
+        resetRolesPermissionsFormulario,
+    }
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\hooks\useRoutesPermissions.ts
+==================================================
+
+import { useCallback, useState } from 'react'
+import type { RoutePermisos } from '@/types/routePermission.type'
+import {
+  obtenerRoutesPermissions,
+  crearRoutePermission,
+  editarRoutePermission,
+  eliminarRoutePermission,
+} from '@/services/routesPermissions.service'
+
+export function useRoutesPermissions() {
+    const [routesPermisos, setRoutesPermisos] = useState<RoutePermisos[]>([])
+    const [inputRouteAPI, setInputRouteAPI] = useState('')
+    const [inputMethod, setInputMethod] = useState('')
+    const [inputRIDPermission, setInputRIDPermission] = useState<number | null>(null)
+    const [inputIsPublic, setInputIsPublic] = useState(false)
+    const [idSeleccionadoRoutesPermissions, setIdSeleccionadoRoutesPermissions] = useState<
+        number | null
+    >(null)
+
+    // Derivado: si hay un id seleccionado estamos editando, si no, creando
+    const modoFormularioRoutesPermissions: 'crear' | 'editar' =
+        idSeleccionadoRoutesPermissions === null ? 'crear' : 'editar'
+
+    const resetRoutesPermissionsFormulario = useCallback(() => {
+        setInputRouteAPI('')
+        setInputMethod('')
+        setInputRIDPermission(null)
+        setInputIsPublic(false)
+        setIdSeleccionadoRoutesPermissions(null)
+    }, [])
+
+    const obtenerFRoutesPermissions = useCallback(async () => {
+        try {
+            setRoutesPermisos(await obtenerRoutesPermissions())
+        } catch (error) {
+            console.error('Error no se obtuvieron las rutas con permisos', error)
+        }
+    }, [])
+
+    const creaFRoutePermission = useCallback(async () => {
+        const payload = {
+            route: inputRouteAPI,
+            method: inputMethod,
+            id_permission: inputRIDPermission,
+            is_public: inputIsPublic,
+        }
+        try {
+            if (idSeleccionadoRoutesPermissions === null) {
+                const creado = await crearRoutePermission(payload)
+                setRoutesPermisos((prev) => [...prev, creado])
+            } else {
+                const editado = await editarRoutePermission(idSeleccionadoRoutesPermissions, payload)
+                setRoutesPermisos((prev) =>
+                prev.map((r) =>
+                    r.id_route_permission === idSeleccionadoRoutesPermissions ? editado : r,
+                ),
+                )
+            }
+            resetRoutesPermissionsFormulario()
+        } catch (error) {
+            console.error('Error al guardar la ruta con permiso', error)
+        }
+    }, [
+        inputRouteAPI,
+        inputMethod,
+        inputRIDPermission,
+        inputIsPublic,
+        idSeleccionadoRoutesPermissions,
+        resetRoutesPermissionsFormulario,
+    ])
+
+    const editarFRoutePermission = useCallback((routePermiso: RoutePermisos) => {
+        setInputRouteAPI(routePermiso.route)
+        setInputMethod(routePermiso.method)
+        setInputRIDPermission(routePermiso.id_permission)
+        setInputIsPublic(routePermiso.is_public)
+        setIdSeleccionadoRoutesPermissions(routePermiso.id_route_permission)
+    }, [])
+
+    const eliminarFRoutePermission = useCallback(
+        async (idRoutePermission: number) => {
+        if (!confirm('Â¿Seguro que quieres eliminar esta ruta con permiso?')) return
+            try {
+                await eliminarRoutePermission(idRoutePermission)
+                setRoutesPermisos((prev) =>
+                    prev.filter((r) => r.id_route_permission !== idRoutePermission),
+                )
+                if (idRoutePermission === idSeleccionadoRoutesPermissions) {
+                    resetRoutesPermissionsFormulario()
+                }
+            } catch (error) {
+                console.error('Error al eliminar la ruta con permiso', error)
+                alert('No se pudo eliminar la ruta con permiso')
+            }
+        },
+        [idSeleccionadoRoutesPermissions, resetRoutesPermissionsFormulario],
+    )
+
+    return {
+        routesPermisos,
+        inputRouteAPI,
+        setInputRouteAPI,
+        inputMethod,
+        setInputMethod,
+        inputRIDPermission,
+        setInputRIDPermission,
+        inputIsPublic,
+        setInputIsPublic,
+        idSeleccionadoRoutesPermissions,
+        modoFormularioRoutesPermissions,
+        obtenerFRoutesPermissions,
+        creaFRoutePermission,
+        editarFRoutePermission,
+        eliminarFRoutePermission,
+        resetRoutesPermissionsFormulario,
+    }
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\hooks\useUsuarios.ts
+==================================================
+
+import { useCallback, useState } from 'react'
+import {
+    eliminarUsuario,
+    obtenerUsuarios,
+    enviarUsuarios,
+} from '@/services/usuarios.service'
+import type { usuarios as Usuario } from '@/types/usuarios.types'
+
+export function useUsuarios() {
+    const [usuarios, setUsuarios] = useState<Usuario[]>([])
+    const [idUsuarioSel, setIdUsuarioSel] = useState<number | null>(null)
+
+    const [inputUsuario, setInputUsuario] = useState('')
+    const [inputEmail, setInputEmail] = useState('')
+    const [inputIdRol, setInputIdRol] = useState<number | null>(null)
+    const [inputVerified, setInputVerified] = useState(false)
+
+    const resetUsuarioFormulario = useCallback(() => {
+        setIdUsuarioSel(null)
+        setInputUsuario('')
+        setInputEmail('')
+        setInputIdRol(null)
+        setInputVerified(false)
+    }, [])
+
+    const obtenerFUsuarios = useCallback(async () => {
+        try {
+            setUsuarios(await obtenerUsuarios())
+        } catch (error) {
+            console.error('Error no se obtuvieron los usuarios', error)
+        }
+    }, [])
+
+    const enviarFUsuarios = useCallback(async () => {
+        if (idUsuarioSel === null) {
+            console.error('No hay ID seleccionada')
+            return
+        }
+        const payload = {
+            username: inputUsuario,
+            email: inputEmail,
+            id_rol: inputIdRol,
+            verified: inputVerified,
+        }
+        try {
+            const editado = await enviarUsuarios(idUsuarioSel, payload)
+            setUsuarios((prev) => prev.map((u) => (u.id === idUsuarioSel ? editado : u)))
+            resetUsuarioFormulario()
+        } catch (error) {
+            console.error('Error al editar usuario', error)
+        }
+    }, [idUsuarioSel, inputUsuario, inputEmail, inputIdRol, inputVerified, resetUsuarioFormulario])
+
+    const editarFUsuario = useCallback((usuario: Usuario) => {
+        setInputUsuario(usuario.username)
+        setInputEmail(usuario.email)
+        setInputIdRol(usuario.id_rol)
+        setInputVerified(usuario.verified)
+        setIdUsuarioSel(usuario.id)
+    }, [])
+
+    const eliminarFUsuario = useCallback(
+        async (id: number) => {
+        if (!confirm('Â¿Seguro que quieres eliminar este usuario?')) return
+            try {
+                await eliminarUsuario(id)
+                setUsuarios((prev) => prev.filter((u) => u.id !== id))
+                if (id === idUsuarioSel) resetUsuarioFormulario()
+            } catch (error) {
+                console.error('Error al eliminar el usuario', error)
+                alert('No se pudo eliminar el usuario')
+            }
+        },
+        [idUsuarioSel, resetUsuarioFormulario],
+    )
+
+    return {
+        usuarios,
+        idUsuarioSel,
+        inputUsuario,
+        setInputUsuario,
+        inputEmail,
+        setInputEmail,
+        inputIdRol,
+        setInputIdRol,
+        inputVerified,
+        setInputVerified,
+        obtenerFUsuarios,
+        enviarFUsuarios,
+        editarFUsuario,
+        eliminarFUsuario,
+        resetUsuarioFormulario,
+    }
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\pages\HomeView.tsx
+==================================================
+
+// import "@/assets/scss/home/homeview.scss"
+
+import Auth from "@/components/Auth/Auth"
+
+function HomeView () {
+    return (
+        <main className="main-HomeView">
+            <Auth />
+        </main>
+    )
+}
+
+export default HomeView
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\pages\Inventory.tsx
+==================================================
+
+import '@/assets/scss/Inventory/inventory.scss'
+
+// import InventoryTable from '@/components/Inventory/InventoryTable'
+
+import InventoryFilters from '@/components/Inventory/InventoryFilters'
+
+import InventoryArticles from '@/components/Inventory/InventoryArticles'
+
+import InventoryForm from '@/components/Inventory/InventoryForm'
+
+import { useInventario} from '@/hooks/useInventory'
+
+import { useInventarioFiltros } from '@/hooks/useInventoryFilters'
+
+
+function Inventario () {
+
+    const {
+        inventario,
+        loading,
+        error,
+        form,
+        modo,
+        formAbierto,
+        guardando,
+        errorForm,
+        handleChange,
+        abrirCrear,
+        abrirEditar,
+        borrarArticulo,
+        cerrarFormulario,
+        enviarFormulario
+    } = useInventario()
+
+    const { 
+        inventarioFiltrado, 
+        busqueda,
+        setBusqueda
+    } = useInventarioFiltros(inventario)
+
+    if (loading && inventario.length === 0) {
+        return <p>Cargando inventario...</p>
+    }
+
+    if (error) {
+        return <p>{error}</p>
+    }
+
+    return (
+        <main className='inventory-page'>
+            <section className='Titulo'>
+                <h1>Control de Inventario</h1>
+            </section>
+
+            {formAbierto && (
+                                 
+                <InventoryForm
+                    form={form}
+                    modo={modo}
+                    guardando={guardando}
+                    errorForm={errorForm}
+                    handleChange={handleChange}
+                    enviarFormulario={enviarFormulario}
+                    cerrarFormulario={cerrarFormulario}
+                />
+                    
+                
+            )}
+
+            <section className='dataStorage'>
+                <article>
+                    <p className='TArticles'>Total <br /> ArtÃ­culos: <span>{inventario.length}</span></p>
+                    <p className='TLocates'>Total <br /> Ubicaciones: <span>0</span></p>
+                    <p className='EmptyLocates'>Ubicaciones <br /> Vacias: <span>0</span></p>
+                </article>
+            </section> 
+
+            
+
+            <section className='filters'>
+                
+                <InventoryFilters
+                    busqueda={busqueda} 
+                    onChange={setBusqueda}
+                />
+                <button type='button' onClick={abrirCrear}> <i className='pi pi-file-plus'></i></button>
+            </section>
+
+            
+            
+            
+            <InventoryArticles 
+                inventario={inventarioFiltrado}
+                onEditar={abrirEditar}
+                onBorrar={borrarArticulo}
+            />
+
+            <p>Tabla de ubicaciones disponibles</p>
+
+
+        </main>
+            
+    )
+}
+
+export default Inventario
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\pages\Pruebas.tsx
+==================================================
+
+function Pruebas () {
+    return (
+        <main>
+            <div className="dashboard">
+                <h1>Contenido</h1>
+            </div>
+
+        </main>
+            
+    )
+}
+
+export default Pruebas
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\pages\Auth\ForgottenPass.tsx
+==================================================
+
+// import '@/assets/scss/forgottenPass.pc.scss'
+
+import { useState } from 'react'
+import type { SubmitEvent } from 'react'
+import { Link } from 'react-router-dom'
+import { useAuthActions } from '@/hooks/useAuthActions'
+
+export default function ForgottenPass() {
+    const { forgottenPass, errorForgotten, successForgotten } = useAuthActions()
+    const [email, setEmail] = useState('')
+
+    const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault()
+        void forgottenPass(email)
+    }
+
+    return (
+        <main>
+            {errorForgotten && (
+                <span>
+                    <b>Error: </b> {errorForgotten}
+                </span>
+            )}
+            {successForgotten && (
+                <span>
+                    <b>Correcto: </b> {successForgotten}
+                </span>
+            )}
+            <article>
+                <h1>He olvidado mi contraseÃ±a</h1>
+                <p>Escribe tu correo y te enviaremos un mensaje por email</p>
+                <form onSubmit={handleSubmit}>
+                    <input
+                        type="text"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="email"
+                    />
+                    <button type="submit">Enviar</button>
+                </form>
+                <Link to="/auth">Quiero iniciar sesiÃ³n</Link>
+            </article>
+        </main>
+    )
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\pages\Auth\PanelControl.tsx
+==================================================
+
+// import '@/assets/scss/panelcontrol.scss'
+
+import Sidebar from '@/components/Sidebar';
+
+import { useEffect } from 'react'
+import { useAuthActions } from '@/hooks/useAuthActions'
+import UsuariosAPI from '@/components/ControlPanel/UsuariosAPI'
+import PermisosYRoles from '@/components/ControlPanel/PermisosYRoles'
+import PermisosModulares from '@/components/ControlPanel/PermisosModulares'
+
+export default function PanelControl() {
+    const { admin, adminData } = useAuthActions()
+
+    useEffect(() => {
+        void adminData()
+    }, [adminData])
+
+    return (
+        <main>
+            <Sidebar/>
+            <div className="dashboard">
+                <h1>Panel Administrador</h1>
+
+                <p>{admin}</p>
+                <UsuariosAPI />
+                <PermisosYRoles />
+                <PermisosModulares />           
+            </div>
+        </main>
+    )
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\pages\Auth\Profile.tsx
+==================================================
+
+import '../../assets/scss/auth/profile.scss'
+
+import { useEffect } from 'react'
+
+import { useAuth } from '@/hooks/useAuth'
+
+export default function Perfil() {
+  const { user, obtenerPerfil } = useAuth()
+
+  useEffect(() => { obtenerPerfil() }, [])
+
+  return (
+    <main className='main-Profile'>
+      <div className="dashboard">
+        <h1>Perfil</h1>
+
+        <p>Usuario: {user?.username || 'Cargando...'}</p>
+        <p>Email: {user?.email || 'Cargando...'}</p>
+      </div>
+    </main>
+  )
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\pages\Auth\RecoveryAuth.tsx
+==================================================
+
+// import '@/assets/scss/recoveryPass.pc.scss'
+
+import { useState } from 'react'
+import type { SubmitEvent } from 'react'
+import { useParams } from 'react-router-dom'
+import { useRecoveryPass } from '@/hooks/useRecoveryPass'
+
+
+export default function RecoveryAuth() {
+    const { token = '' } = useParams<{ token: string }>()
+    const { recoveryPass, errorRecovery, successRecovery } = useRecoveryPass(token)
+
+    const [newPassword, setNewPassword] = useState('')
+    const [confirmPassword, setConfirmPassword] = useState('')
+
+    const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault()
+        void recoveryPass({ newPassword, confirmPassword })
+    }
+
+    return (
+        <main>
+            {errorRecovery && (
+                <span>
+                    <b>Error:</b> {errorRecovery}
+                </span>
+            )}
+            {successRecovery && (
+                <span>
+                    <b>Correcto:</b> {successRecovery}
+                </span>
+            )}
+            <article>
+                <h1>Recupera la contraseÃ±a</h1>
+                <p>Token: {token}</p>
+                <p>Email: </p>
+                <form onSubmit={handleSubmit}>
+                    <input
+                        type="password"
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)}
+                        placeholder="ContraseÃ±a"
+                    />
+                    <input
+                        type="password"
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        placeholder="Repite contraseÃ±a"
+                    />
+                    <button type="submit">Nueva contraseÃ±a</button>
+                </form>
+            </article>
+        </main>
+    )
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\routes\index.tsx
+==================================================
+
+import type { ComponentType } from 'react'
+import { createBrowserRouter } from 'react-router-dom'
+import App from '@/App'
+import HomeView from '@/pages/HomeView'
+
+// Atajo para carga diferida (equivale al () => import() de Vue)
+const lazyPage = (loader: () => Promise<{ default: ComponentType }>) => async () => {
+  const m = await loader()
+  return { Component: m.default }
+}
+
+export const router = createBrowserRouter(
+  [
+    {
+        path: '/',
+        element: <App />,
+        children: [
+          // oculta el header en homeview con: "handle: { hideHeader: true }"
+          { index: true, element: <HomeView />, handle: { hideHeader: true } },
+          { path: '/pruebas', lazy: lazyPage(() => import('@/pages/Pruebas')) },
+          { path: '/perfil', lazy: lazyPage(() => import('@/pages/Auth/Profile')) },
+          // { path: '/calendar', lazy: lazyPage(() => import('@/pages/Auth/calendar')) },
+          { path: '/admin', lazy: lazyPage(() => import('@/pages/Auth/PanelControl')) },
+          { path: '/auth/forgotten', lazy: lazyPage(() => import('@/pages/Auth/ForgottenPass')) },
+          { path: '/auth/recovery/:token', lazy: lazyPage(() => import('@/pages/Auth/RecoveryAuth')) },
+          { path: '/inventario', lazy: lazyPage(() => import('@/pages/Inventory.tsx')) },
+          // { path: '/inventario/:id', lazy: lazyPage(() => import('@/pages/Inventory/InventoryDetail')) },
+        ]
+    }
+  ],
+  { basename: import.meta.env.BASE_URL },
+)
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\services\auth.service.ts
+==================================================
+
+import axios from 'axios'
+import type { AuthUser, LoginPayload, RegisterPayload } from '@/types/auth.types'
+
+const API = `${import.meta.env.VITE_API_URL ?? 'https://api.alberboxty.es:4000'}/auth`
+
+const routes = {
+  login: '/iniciar-sesion',
+  register: '/registrarse',
+  profile: '/perfil',
+  logout: '/logout',
+  adminData: '/admin/data',
+  forgottenPass: '/forgottenpass',
+} as const
+
+export const logearseAPI = async ({ email, password }: LoginPayload) => {
+  const { data } = await axios.post(
+    `${API}${routes.login}`,
+    { email, password },
+    { withCredentials: true },
+  )
+  return data
+}
+
+export const registrarseAPI = async ({ username, email, password }: RegisterPayload) => {
+  const { data } = await axios.post(`${API}${routes.register}`, { username, email, password })
+  return data
+}
+
+export const obtenerPerfilAPI = async (): Promise<AuthUser> => {
+  const { data } = await axios.get(`${API}${routes.profile}`, { withCredentials: true })
+  // El backend devuelve el usuario dentro de `data.email` (asÃ­ lo tenÃ­as en Vue)
+  return {
+    id: data.email.id,
+    username: data.email.username,
+    email: data.email.email,
+  }
+}
+
+export const logoutAPI = async () => {
+  return axios.post(`${API}${routes.logout}`, {}, { withCredentials: true })
+}
+
+export const adminDataAPI = async (): Promise<string> => {
+  const { data } = await axios.get(`${API}${routes.adminData}`, { withCredentials: true })
+  return data.secretData
+}
+
+export const forgottenPassAPI = async (emailFP: string) => {
+  const { data } = await axios.post(`${API}${routes.forgottenPass}`, { emailFP })
+  return data
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\services\excel.service.ts
+==================================================
+
+import * as XLSX from 'xlsx'
+
+import type { Stock, CreateArticuloDTO } from '@/types/inventory.types'
+
+const COLUMNAS = ['CÃ³digo', 'UbicaciÃ³n', 'SecciÃ³n', 'Cantidad', 'Formato', 'Estado etiqueta']
+
+export const generarExcel = (inventario: Stock[]): string => {
+    // 1. Cada Stock se convierte en una fila con cabeceras en espaÃ±ol
+    const filas = inventario.map(a => ({
+        'CÃ³digo': a.codigo,
+        'UbicaciÃ³n': a.ubicacion,
+        'SecciÃ³n': a.section ?? '',
+        'Cantidad': a.cantidad,
+        'Formato': a.formato ?? '',
+        'Estado etiqueta': a.estado_etiqueta ? 'Buen estado' : 'Mal estado'
+    }))
+
+    // 2. Las filas se convierten en una hoja (header fija el orden de columnas)
+    const hoja = XLSX.utils.json_to_sheet(filas, { header: COLUMNAS })
+
+    // 3. Ancho de columnas
+    hoja['!cols'] = COLUMNAS.map(() => ({ wch: 18 }))
+
+    // 4. La hoja se mete en un libro
+    const libro = XLSX.utils.book_new()
+    XLSX.utils.book_append_sheet(libro, hoja, 'Inventario')
+
+    // 5. El libro se serializa como base64
+    return XLSX.write(libro, { type: 'base64', bookType: 'xlsx' })
+}
+
+// IMPORTAR
+const normalizarCabecera = (valor: string) =>
+    valor.toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim()
+
+const interpretarEstado = (valor: unknown): boolean => {
+    if (typeof valor === 'boolean') return valor
+    if (typeof valor === 'number') return valor === 1
+
+    const texto = String(valor ?? '').trim().toLowerCase()
+
+    return ['1', 'true', 'si', 'sÃ­', 'buen estado', 'correcto'].includes(texto)
+}
+
+export const leerExcel = async (archivo: File): Promise<CreateArticuloDTO[]> => {
+    const buffer = await archivo.arrayBuffer()
+
+    const libro = XLSX.read(buffer, { type: 'array' })
+
+    const primeraHoja = libro.Sheets[libro.SheetNames[0]]
+
+    if (!primeraHoja) {
+        throw new Error('El archivo Excel no contiene ninguna hoja')
+    }
+
+    const filas = XLSX.utils.sheet_to_json<Record<string, unknown>>(
+        primeraHoja,
+        { defval: '', raw: true }
+    )
+
+    if (filas.length === 0) {
+        throw new Error('El archivo Excel estÃ¡ vacÃ­o')
+    }
+
+    const articulos = filas.map((fila, index) => {
+        // Normalizamos los nombres de las columnas
+        const datos: Record<string, unknown> = {}
+
+        for (const [clave, valor] of Object.entries(fila)) {
+            datos[normalizarCabecera(clave)] = valor
+        }
+
+        const codigo = String(datos['codigo'] ?? '').trim()
+        const ubicacion = String(datos['ubicacion'] ?? '').trim()
+
+        if (!codigo || !ubicacion) {
+            throw new Error(`Fila ${index + 2}: cÃ³digo y ubicaciÃ³n son obligatorios`)
+        }
+
+        const cantidadTexto = datos['cantidad']
+        const cantidad = cantidadTexto === '' ? 0 : Number(cantidadTexto)
+
+        if (!Number.isInteger(cantidad) || cantidad < 0) {
+            throw new Error(`Fila ${index + 2}: cantidad invÃ¡lida`)
+        }
+
+        return {
+            codigo,
+            ubicacion,
+            section: String(datos['seccion'] ?? '').trim() || null,
+            cantidad,
+            formato: String(datos['formato'] ?? '').trim() || null,
+            estado_etiqueta: interpretarEstado(datos['estado etiqueta'])
+        }
+    })
+
+    return articulos
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\services\file.service.ts
+==================================================
+
+import { Filesystem, Directory } from '@capacitor/filesystem'
+import { Share } from '@capacitor/share'
+import { Capacitor } from '@capacitor/core'
+
+const MIME_XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+
+export const guardarArchivo = async (nombre: string, base64: string) => {
+
+    // Android / APK
+    if (Capacitor.isNativePlatform()) {
+        const { uri } = await Filesystem.writeFile({
+            path: nombre,
+            data: base64,
+            directory: Directory.Cache
+        })
+
+        await Share.share({
+            title: nombre,
+            url: uri
+        })
+
+        return
+    }
+
+    // Navegador
+    const bytes = Uint8Array.from(atob(base64), c => c.charCodeAt(0))
+
+    const blob = new Blob([bytes], { type: MIME_XLSX })
+    const url = URL.createObjectURL(blob)
+
+    const a = document.createElement('a')
+    a.href = url
+    a.download = nombre
+    a.click()
+
+    URL.revokeObjectURL(url)
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\services\http.ts
+==================================================
+
+import axios from 'axios'
+
+export const http = axios.create({
+  baseURL: import.meta.env.VITE_API_URL ?? 'https://api.alberboxty.es:4000',
+  withCredentials: true,
+})
+
+http.interceptors.response.use(
+  response => response,
+  error => {
+    const mensaje = axios.isAxiosError(error)
+      ? error.response?.data?.error
+      : undefined
+
+    // Se rechaza con un Error normal que lleva el mensaje del backend
+    return Promise.reject(new Error(mensaje ?? 'Error de conexiÃ³n'))
+  }
+)
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\services\inventory.service.ts
+==================================================
+
+
+import { http } from './http'
+
+import type {
+    Stock,
+    CreateArticuloDTO,
+    ResultadoImportacion,
+    ModoImport,
+    
+} from '@/types/inventory.types'
+
+const INVENTORY_URL = '/admin/almacen'
+
+export const obtenerInventario = async (): Promise<Stock[]> => {
+    const { data } = await http.get<Stock[]>(INVENTORY_URL)
+    return data
+}
+
+export const obtenerArticulo = async (id: number): Promise<Stock> => {
+    const { data } = await http.get<Stock>(`${INVENTORY_URL}/${id}`)
+    return data
+}
+
+export const agregarArticulo = async (articulo: CreateArticuloDTO) => {
+    const { data } = await http.post(INVENTORY_URL, articulo)
+    return data
+}
+
+
+export const importarArticulos = async (
+    articulos: CreateArticuloDTO[],
+    modo: ModoImport,
+    onProgress?: (procesados: number, total: number) => void
+): Promise<ResultadoImportacion> => {
+
+    const TAMANO_BLOQUE = 1000
+
+    const resultado: ResultadoImportacion = {
+        creados: 0,
+        actualizados: 0,
+        errores: []
+    }
+
+    for (let i = 0; i < articulos.length; i += TAMANO_BLOQUE) {
+
+        const bloque = articulos.slice(i, i + TAMANO_BLOQUE)
+
+        const { data } = await http.post<ResultadoImportacion>(
+            `${INVENTORY_URL}/importar`,
+            {
+                articulos: bloque,
+                modo
+            }
+        )
+
+        resultado.creados += data.creados
+        resultado.actualizados += data.actualizados
+
+        resultado.errores.push(
+            ...data.errores.map(error => ({
+                ...error,
+                fila: error.fila + i
+            }))
+        )
+
+        onProgress?.(
+            Math.min(i + bloque.length, articulos.length),
+            articulos.length
+        )
+    }
+
+    return resultado
+}
+
+
+
+export const actualizarArticulo = async ( id: number, articulo: CreateArticuloDTO) => {
+    const { data } = await http.put(`${INVENTORY_URL}/${id}`, articulo)
+    return data
+}
+
+export const cambiarEstadoEtiqueta = async (id: number, estado: boolean) => {
+    const { data } = await http.patch(
+        `${INVENTORY_URL}/${id}/etiqueta`,
+        { estado_etiqueta: estado }
+    )
+    return data
+}
+
+export const eliminarArticulo = async (id: number) => {
+    const { data } = await http.delete(`${INVENTORY_URL}/${id}`)
+    return data
+}
+
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\services\permissions.service.ts
+==================================================
+
+import { http } from '@/services/http'
+import type { permisos } from '@/types/permisos.type'
+
+const BASE = '/admin/permisos'
+
+export const obtenerPermissions = async (): Promise<permisos[]> => {
+    const { data } = await http.get(BASE)
+    return data
+}
+
+export const crearPermissions = async (payload: object): Promise<permisos> => {
+    const { data } = await http.post(BASE, payload)
+    return data
+}
+
+export const editarPermission = async (
+    idPermissionSeleccionado: number,
+    payload: object,
+): Promise<permisos> => {
+    const { data } = await http.patch(`${BASE}/${idPermissionSeleccionado}`, payload)
+    return data
+}
+
+export const eliminarPermission = async (idPermissionSeleccionado: number): Promise<void> => {
+    await http.delete(`${BASE}/${idPermissionSeleccionado}`)
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\services\recoveryPass.service.ts
+==================================================
+
+import { http } from '@/services/http'
+import type { RecoveryPassPayload } from '@/types/recoveryPass.types'
+
+const BASE = '/recoveryPass/recoveryPass'
+
+export const recoveryPassAPI = async (token: string, payload: RecoveryPassPayload) => {
+  const { data } = await http.post(`${BASE}/${token}`, payload)
+  return data
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\services\roles.service.ts
+==================================================
+
+import { http } from '@/services/http'
+import type { roles } from '@/types/roles.type'
+
+const BASE = '/admin/roles'
+
+export const obtenerRoles = async (): Promise<roles[]> => {
+  const { data } = await http.get(BASE)
+  return data
+}
+
+export const crearRoles = async (payload: object): Promise<roles> => {
+  const { data } = await http.post(BASE, payload)
+  return data
+}
+
+export const editarRoles = async (idRolesSeleccionado: number, payload: object): Promise<roles> => {
+  const { data } = await http.patch(`${BASE}/${idRolesSeleccionado}`, payload)
+  return data
+}
+
+export const eliminarRoles = async (idRolesSeleccionado: number): Promise<void> => {
+  await http.delete(`${BASE}/${idRolesSeleccionado}`)
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\services\rolesPermissions.service.ts
+==================================================
+
+import { http } from '@/services/http'
+import type { rolesPermissions } from '@/types/rolesPermissions.type'
+
+const BASE = '/admin/rolespermissions'
+
+export const obtenerRolesPermissions = async (): Promise<rolesPermissions[]> => {
+  const { data } = await http.get(BASE)
+  return data
+}
+
+export const crearRolePermission = async (payload: object): Promise<rolesPermissions> => {
+  const { data } = await http.post(BASE, payload)
+  return data
+}
+
+export const eliminarRolePermission = async (
+  idRol: number,
+  idPermission: number,
+): Promise<void> => {
+  await http.delete(`${BASE}/${idRol}/${idPermission}`)
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\services\routesPermissions.service.ts
+==================================================
+
+import { http } from '@/services/http'
+import type { RoutePermisos } from '@/types/routePermission.type'
+
+const BASE = '/admin/routespermissions'
+
+// MySQL devuelve TINYINT(1): 1 / 0. Lo convertimos a boolean.
+const normalizar = (r: RoutePermisos): RoutePermisos => ({
+  ...r,
+  is_public: Boolean(r.is_public),
+})
+
+export const obtenerRoutesPermissions = async (): Promise<RoutePermisos[]> => {
+  const { data } = await http.get<RoutePermisos[]>(BASE)
+  return data.map(normalizar)
+}
+
+export const crearRoutePermission = async (payload: object): Promise<RoutePermisos> => {
+  const { data } = await http.post<RoutePermisos>(BASE, payload)
+  return normalizar(data)
+}
+
+export const editarRoutePermission = async (
+  idRoutePermission: number,
+  payload: object,
+): Promise<RoutePermisos> => {
+  const { data } = await http.patch<RoutePermisos>(`${BASE}/${idRoutePermission}`, payload)
+  return normalizar(data)
+}
+
+export const eliminarRoutePermission = async (idRoutePermission: number): Promise<void> => {
+  await http.delete(`${BASE}/${idRoutePermission}`)
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\services\usuarios.service.ts
+==================================================
+
+import { http } from '@/services/http'
+import type { usuarios } from '@/types/usuarios.types'
+
+const BASE = '/admin/usuarios'
+
+export const obtenerUsuarios = async (): Promise<usuarios[]> => {
+  const { data } = await http.get(BASE)
+  return data
+}
+
+export const enviarUsuarios = async (id: number, inputsData: object): Promise<usuarios> => {
+  const { data } = await http.patch(`${BASE}/${id}`, inputsData)
+  return data
+}
+
+export const eliminarUsuario = async (id: number): Promise<void> => {
+  await http.delete(`${BASE}/${id}`)
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\services\scanner\barcodeScanner.service.ts
+==================================================
+
+import { CameraPreview } from '@capgo/camera-preview';
+
+import type {
+    BarcodeScannedEvent,
+    BarcodeScanErrorEvent
+} from '@capgo/camera-preview';
+
+import type {
+    CameraViewport
+} from '@/types/scanner.types';
+
+
+// PERMISOS
+
+export const comprobarPermisoCamara = async () => {
+    const permisos = await CameraPreview.checkPermissions();
+
+    return permisos.camera;
+};
+
+
+export const solicitarPermisoCamara = async () => {
+    const permisos = await CameraPreview.requestPermissions({
+        disableAudio: true,
+        showSettingsAlert: true
+    });
+
+    return permisos.camera;
+};
+
+
+// CÃMARA
+
+export const iniciarEscaner = async (
+    viewport: CameraViewport
+) => {
+
+    await CameraPreview.start({
+
+        position: 'rear',
+
+        positioning: 'top',
+
+        toBack: true,
+
+        disableAudio: true,
+
+        x: viewport.x,
+
+        y: viewport.y,
+
+        width: viewport.width,
+
+        height: viewport.height,
+
+        aspectMode: 'cover',
+
+        includeSafeAreaInsets: false,
+
+        barcodeScanner: {
+            detectionInterval: 300
+        }
+
+    });
+
+
+    const dimensiones =
+        await CameraPreview.getPreviewSize();
+
+    console.log(
+        'Visor HTML:',
+        JSON.stringify(viewport)
+    );
+
+    console.log(
+        'Visor nativo:',
+        JSON.stringify(dimensiones)
+    );
+
+};
+
+
+export const detenerEscaner = async () => {
+    await CameraPreview.stop();
+};
+
+
+export const comprobarCamaraActiva = async () => {
+    const resultado = await CameraPreview.isRunning();
+
+    return resultado.isRunning;
+};
+
+
+// ACTUALIZAR VISOR
+
+export const actualizarVisor = async (
+    viewport: CameraViewport
+) => {
+
+    await CameraPreview.setPreviewSize({
+
+        x: viewport.x,
+
+        y: viewport.y,
+
+        width: viewport.width,
+
+        height: viewport.height
+
+    });
+
+};
+
+
+// EVENTOS
+
+export const escucharCodigos = (
+    callback: (evento: BarcodeScannedEvent) => void
+) => {
+
+    return CameraPreview.addListener(
+        'barcodeScanned',
+        callback
+    );
+
+};
+
+
+export const escucharErrores = (
+    callback: (evento: BarcodeScanErrorEvent) => void
+) => {
+
+    return CameraPreview.addListener(
+        'barcodeScanError',
+        callback
+    );
+
+};
+
+
+// ZOOM
+
+export const obtenerZoom = async () => {
+    return await CameraPreview.getZoom();
+};
+
+
+export const establecerZoom = async (
+    valor: number
+) => {
+
+    await CameraPreview.setZoom({
+        level: valor
+    });
+
+};
+
+
+// LINTERNA
+
+export const comprobarLinterna = async () => {
+
+    const resultado =
+        await CameraPreview.getSupportedFlashModes();
+
+    return resultado.result.includes('torch');
+
+};
+
+
+export const establecerLinterna = async (
+    activa: boolean
+) => {
+
+    await CameraPreview.setFlashMode({
+        flashMode: activa ? 'torch' : 'off'
+    });
+
+};
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\services\scanner\clipboard.service.ts
+==================================================
+
+export const copiarTexto = async (texto: string) => {
+
+    if (!texto) return;
+
+    await navigator.clipboard.writeText(texto);
+
+};
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\services\scanner\sound.service.ts
+==================================================
+
+let contextoAudio: AudioContext | null = null;
+
+
+// PREPARAR AUDIO
+
+export const prepararAudio = async () => {
+
+    if (!contextoAudio || contextoAudio.state === 'closed') {
+        contextoAudio = new AudioContext();
+    }
+
+    if (contextoAudio.state === 'suspended') {
+        await contextoAudio.resume();
+    }
+};
+
+
+// REPRODUCIR PITIDO
+
+export const reproducirPitido = () => {
+
+    if (!contextoAudio || contextoAudio.state !== 'running') {
+        return;
+    }
+
+    const oscilador = contextoAudio.createOscillator();
+
+    const volumen = contextoAudio.createGain();
+
+    const tiempo = contextoAudio.currentTime;
+
+    oscilador.type = 'sine';
+
+    oscilador.frequency.setValueAtTime(1800, tiempo);
+
+    volumen.gain.setValueAtTime(0.25, tiempo);
+
+    volumen.gain.exponentialRampToValueAtTime(
+        0.001,
+        tiempo + 0.15
+    );
+
+    oscilador.connect(volumen);
+
+    volumen.connect(contextoAudio.destination);
+
+    oscilador.onended = () => {
+        oscilador.disconnect();
+        volumen.disconnect();
+    };
+
+    oscilador.start(tiempo);
+
+    oscilador.stop(tiempo + 0.15);
+};
+
+
+// LIBERAR AUDIO
+
+export const liberarAudio = async () => {
+
+    const contexto = contextoAudio;
+
+    contextoAudio = null;
+
+    if (contexto && contexto.state !== 'closed') {
+        await contexto.close();
+    }
+};
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\types\auth.types.ts
+==================================================
+
+export interface AuthUser {
+  id: string
+  email: string
+  username: string
+}
+
+export interface LoginPayload {
+  email: string
+  password: string
+}
+
+export interface RegisterPayload {
+  username: string
+  email: string
+  password: string
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\types\inventory.types.ts
+==================================================
+
+
+export interface Stock {
+    id: number
+    ubicacion: string
+    codigo: string
+    cantidad: number
+    formato: string | null
+    etiqueta: string | null
+    estado_etiqueta: boolean
+    autor_id: number | null
+    created_at: string
+    section: string | null
+}
+
+export interface CreateArticuloDTO {
+    ubicacion: string;
+    section?: string | null;
+    codigo: string;
+    cantidad?: number;
+    formato?: string | null;
+    estado_etiqueta?: boolean;
+}
+
+export interface FormularioArticulo {
+    ubicacion: string
+    section: string
+    codigo: string
+    cantidad: string
+    formato: string
+    estado_etiqueta: boolean
+}
+
+export interface InventoryFormProps {
+    form: FormularioArticulo
+    modo: 'Crear' | 'Editar'
+    guardando: boolean
+    errorForm: string | null
+    handleChange: <K extends keyof FormularioArticulo>(
+        campo: K,
+        valor: FormularioArticulo[K]
+    ) => void
+    enviarFormulario: (e: React.FormEvent<HTMLFormElement>) => void
+    cerrarFormulario: () => void
+}
+
+export type ModoFormulario = 'Crear' | 'Editar'
+
+export type ModoImport = 'sumar' | 'reemplazar'
+
+export interface ResultadoImportacion {
+    creados: number
+    actualizados: number
+    errores: {
+        fila: number
+        error: string
+    }[]
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\types\permisos.type.ts
+==================================================
+
+export interface permisos {
+    id_permission: number,
+    nombre: string
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\types\recoveryPass.types.ts
+==================================================
+
+export interface RecoveryPassPayload {
+  newPassword: string
+  confirmPassword: string
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\types\roles.type.ts
+==================================================
+
+export interface roles {
+    id_rol: number,
+    rol_name: string
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\types\rolesPermissions.type.ts
+==================================================
+
+export interface rolesPermissions {
+    id_rol: number,
+    role: string,
+    id_permission: number,
+    permission: string
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\types\routePermission.type.ts
+==================================================
+
+export interface RoutePermisos {
+    id_route_permission: number,
+    route: string,
+    method: string,
+    id_permission: number,
+    is_public: boolean
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\types\scanner.types.ts
+==================================================
+
+
+export interface Resultado {
+  valor: string;
+  formato: string;
+}
+
+export interface RangoZoom {
+  min: number;
+  max: number;
+}
+
+export type EstadoEscaner =
+    | 'inactivo'
+    | 'iniciando'
+    | 'activo'
+    | 'cerrando';
+
+
+export interface BarcodeScannerProps {
+
+    onDetectar?: (resultado: Resultado) => void;
+
+    mostrarResultado?: boolean;
+
+    cerrarAlDetectar?: boolean;
+
+}
+
+export interface CameraViewport {
+
+    x: number;
+
+    y: number;
+
+    width: number;
+
+    height: number;
+
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\types\usuarios.types.ts
+==================================================
+
+export interface usuarios {
+    id: number,
+    username: string,
+    email: string,
+    create_at: string,
+    id_rol: number,
+    verified: boolean
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\utils\apiError.ts
+==================================================
+
+import { isAxiosError } from 'axios'
+
+interface ApiErrorBody {
+    msg?: string
+    errors?: { msg: string }[]
+}
+
+export const getErrorMessage = (error: unknown, fallback: string): string => {
+    if (isAxiosError<ApiErrorBody>(error)) {
+        const body = error.response?.data
+        if (body?.errors?.length) return body.errors.map((e) => e.msg).join(', ')
+        if (body?.msg) return body.msg
+    }
+    return fallback
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\utils\calendar.utils.ts
+==================================================
+
+export function getDaysInMonth(
+    year: number,
+    month: number
+): number {
+    return new Date(year, month + 1, 0).getDate();
+}
+
+export function getFirstDayOfMonth(
+    year: number,
+    month: number
+): number {
+    // Lunes = 0, domingo = 6
+    return (new Date(year, month, 1).getDay() + 6) % 7;
+}
+
+export function isToday(
+    year: number,
+    month: number,
+    day: number
+): boolean {
+    const today = new Date();
+
+    return (
+        today.getFullYear() === year &&
+        today.getMonth() === month &&
+        today.getDate() === day
+    );
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\utils\formatDate.ts
+==================================================
+
+export const formatDate = (fecha: string): string => {
+    const date = new Date(fecha)
+
+    const hora = String(date.getHours()).padStart(2, '0')
+    const minutos = String(date.getMinutes()).padStart(2, '0')
+    const dia = String(date.getDate()).padStart(2, '0')
+    const mes = String(date.getMonth() + 1).padStart(2, '0')
+    const anio = date.getFullYear()
+
+    return `${hora}:${minutos}, ${dia}/${mes}/${anio}`
+}
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\utils\scanner\cameraViewport.ts
+==================================================
+
+import type {
+    CameraViewport
+} from '@/types/scanner.types';
+
+
+export const obtenerDimensionesVisor = (
+    elemento: HTMLElement
+): CameraViewport => {
+
+    const rect = elemento.getBoundingClientRect();
+
+
+    const width = elemento.clientWidth;
+
+    const height = elemento.clientHeight;
+
+
+    if (width <= 0 || height <= 0) {
+
+        throw new Error(
+            'El visor de la cÃ¡mara no tiene dimensiones vÃ¡lidas.'
+        );
+
+    }
+
+
+    return {
+
+        x: Math.round(
+            rect.left + elemento.clientLeft
+        ),
+
+        y: Math.round(
+            rect.top + elemento.clientTop
+        ),
+
+        width: Math.round(width),
+
+        height: Math.round(height)
+
+    };
+
+};
+
+==================================================
+ARCHIVO: C:\Users\Alberboxty\Documents\proyectosgit\WMS_APP\FrontendReact\src\utils\scanner\platform.ts
+==================================================
+
+import { Capacitor } from "@capacitor/core";
+
+export const isNativePlatform = Capacitor.isNativePlatform();

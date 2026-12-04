@@ -1,0 +1,111 @@
+.barcode-scanner {
+
+    // CONFIGURACIÓN PERSONALIZABLE
+
+    --scanner-result-padding: 16px;
+    --scanner-result-gap: 12px;
+    --scanner-result-value-padding: 12px;
+    --scanner-result-font-size: 1rem;
+    --scanner-result-format-size: 0.85rem;
+
+    --scanner-result-value-background: color-mix(
+        in srgb,
+        var(--scanner-line) 40%,
+        var(--scanner-surface)
+    );
+
+
+    // CONTENEDOR DEL RESULTADO
+
+    .result {
+
+        box-sizing: border-box;
+
+        display: grid;
+
+        width: 100%;
+        min-width: 0;
+
+        gap: var(--scanner-result-gap);
+        padding: var(--scanner-result-padding);
+
+        background: var(--scanner-surface);
+        color: var(--scanner-ink);
+
+        border: 1px solid var(--scanner-line);
+        border-radius: var(--scanner-radius);
+
+
+        // FORMATO DEL CÓDIGO
+
+        &__format {
+
+            justify-self: start;
+
+            padding: 4px 10px;
+
+            border-radius: 999px;
+
+            background: color-mix(
+                in srgb,
+                var(--scanner-accent) 10%,
+                transparent
+            );
+
+            color: var(--scanner-accent);
+
+            font-size: var(--scanner-result-format-size);
+            font-weight: 600;
+
+            overflow-wrap: anywhere;
+        }
+
+
+        // VALOR ESCANEADO
+
+        &__value {
+
+            box-sizing: border-box;
+
+            width: 100%;
+            min-width: 0;
+
+            margin: 0;
+            padding: var(--scanner-result-value-padding);
+
+            background: var(--scanner-result-value-background);
+            color: var(--scanner-ink);
+
+            border-radius: var(--scanner-button-radius);
+
+            font-family: monospace;
+            font-size: var(--scanner-result-font-size);
+
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+
+            user-select: text;
+        }
+
+
+        // SIN RESULTADO
+
+        &__empty {
+
+            margin: 0;
+
+            color: var(--scanner-muted);
+
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+
+        // BOTÓN COPIAR
+
+        > .btn {
+
+            width: 100%;
+        }
+    }
+}

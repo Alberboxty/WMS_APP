@@ -1,0 +1,119 @@
+@use "./variables" as *;
+
+.barcode-scanner {
+
+    // Valores predeterminados personalizables
+    --scanner-accent: #{$accent};
+    --scanner-surface: #{$surface};
+    --scanner-line: #{$line};
+    --scanner-muted: #{$muted};
+    --scanner-ink: #{$ink};
+    --scanner-danger: #{$danger};
+    --scanner-radius: #{$radius};
+    --scanner-ratio: 16 / 9;
+    --scanner-gap: 16px;
+
+    display: grid;
+    gap: var(--scanner-gap);
+
+    width: 100%;
+    min-width: 0;
+
+    color: var(--scanner-ink);
+
+    .scanner {
+
+        position: relative;
+
+        box-sizing: border-box;
+
+        width: 100%;
+        aspect-ratio: var(--scanner-ratio);
+
+        min-height: 0;
+
+        overflow: hidden;
+
+        border-radius: var(--scanner-radius);
+        border: 2px solid var(--scanner-line);
+
+        background: var(--scanner-surface);
+
+        &--active {
+
+            background: transparent;
+
+            border-color: rgba(255, 255, 255, 0.8);
+
+            &::before {
+
+                content: "";
+
+                position: absolute;
+                inset: 20px;
+
+                border: 2px solid rgba(255, 255, 255, 0.8);
+                border-radius: 12px;
+
+                pointer-events: none;
+            }
+
+            &::after {
+
+                content: "";
+
+                position: absolute;
+
+                top: 50%;
+                left: 20px;
+                right: 20px;
+
+                height: 2px;
+
+                background: var(--scanner-accent);
+
+                box-shadow: 0 0 12px var(--scanner-accent);
+
+                pointer-events: none;
+            }
+        }
+
+        &--inactive {
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background: var(--scanner-surface);
+
+            border: 2px dashed var(--scanner-line);
+
+            color: var(--scanner-muted);
+
+            p {
+                margin: 0;
+                padding: 16px;
+
+                text-align: center;
+                font-size: 0.95rem;
+            }
+        }
+    }
+
+    .scanner-actions {
+
+        display: flex;
+        gap: 12px;
+
+        .btn {
+            width: 100%;
+        }
+    }
+
+    .scanner-controls {
+
+        display: grid;
+        gap: 12px;
+    }
+}
