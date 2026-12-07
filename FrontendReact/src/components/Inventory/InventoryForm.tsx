@@ -35,34 +35,22 @@ function InventoryForm (
     // ABRIR ESCÁNER
 
     const abrirEscaner = (campo: CampoEscaner) => {
-
         setCampoActivo(campo)
-
     }
 
-
     // CERRAR ESCÁNER
-
     const cerrarEscaner = () => {
-
         setCampoActivo(null)
-
     }
 
 
     // RECIBIR RESULTADO
-
     const recibirResultado = (resultado: Resultado) => {
-
         if (!campoActivo) return
-
         handleChange(campoActivo, resultado.valor)
-
         cerrarEscaner()
-
     }
 
-    
     return (
         <section className='inventoryFormSection'>
             <div className='inventoryForm'>
@@ -73,7 +61,6 @@ function InventoryForm (
                             e.preventDefault()
                             return
                         }
-
                         enviarFormulario(e)
                     }}
                 >
@@ -142,49 +129,29 @@ function InventoryForm (
                     {/* ESCÁNER COMPARTIDO */}
 
                     {campoActivo && (
-
                         <div className='inventoryScanner'>
-
                             <p className='scannerTitle'>
-
                                 Escaneando: {
-
                                     campoActivo === 'codigo'
                                         ? 'Código'
                                         : 'Ubicación'
-
                                 }
-
                             </p>
 
-
                             <BarcodeScanner
-
                                 onDetectar={recibirResultado}
-
                                 mostrarResultado={false}
-
                                 cerrarAlDetectar={true}
-
                             />
 
-
                             <button
-
                                 type='button'
-
                                 className='cancelScanButton'
-
                                 onClick={cerrarEscaner}
-
                             >
-
                                 Cancelar escaneo
-
                             </button>
-
                         </div>
-
                     )}
 
                     {/* SECCIÓN */}
@@ -233,7 +200,7 @@ function InventoryForm (
 
                     {/* ERRORES */}                    
 
-                    {errorForm && <p role='alert'>{errorForm}</p>}
+                    {errorForm && <p className='error' role='alert'>{errorForm}</p>}
 
                     <button type='submit' disabled={guardando}>
                         {guardando ? 'Guardando...' : modo === 'Crear' ? 'Crear' : 'Actualizar'}

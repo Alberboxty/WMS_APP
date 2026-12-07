@@ -40,26 +40,26 @@ const normalizarSection = (v: unknown): string | null => {
 }
  
 // ¿La ubicación ya se usa con el modo contrario (con sección vs sin sección)?
-async function mezclaSecciones(
-    ubicacion: string,
-    section: string | null,
-    excluirId = 0
-): Promise<boolean> {
-    const [rows] = await pool.query<RowDataPacket[]>(
-        `SELECT 1 FROM ${DB_TABLE_STOCK}
-         WHERE ${stockColumns[1]} = ?
-           AND ${stockColumns[0]} <> ?
-           AND ${stockColumns[9]} IS ${section === null ? 'NOT NULL' : 'NULL'}
-         LIMIT 1`,
-        [ubicacion, excluirId]
-    )
-    return rows.length > 0
-}
+// async function mezclaSecciones(
+//     ubicacion: string,
+//     section: string | null,
+//     excluirId = 0
+// ): Promise<boolean> {
+//     const [rows] = await pool.query<RowDataPacket[]>(
+//         `SELECT 1 FROM ${DB_TABLE_STOCK}
+//          WHERE ${stockColumns[1]} = ?
+//            AND ${stockColumns[0]} <> ?
+//            AND ${stockColumns[9]} IS ${section === null ? 'NOT NULL' : 'NULL'}
+//          LIMIT 1`,
+//         [ubicacion, excluirId]
+//     )
+//     return rows.length > 0
+// }
  
-const MSG_MEZCLA = (section: string | null) =>
-    section === null
-        ? 'Esa ubicación usa secciones: indica una'
-        : 'Esa ubicación no tiene secciones'
+// const MSG_MEZCLA = (section: string | null) =>
+//     section === null
+//         ? 'Esa ubicación usa secciones: indica una'
+//         : 'Esa ubicación no tiene secciones'
 
 class ErrorNegocio extends Error {
     constructor(mensaje: string, public status = 409) {
@@ -112,9 +112,9 @@ export async function guardarArticulo(
             return { resultado: 'actualizado', fila: rows[0]! }
         }
 
-        if (await mezclaSecciones(ubicacion, section)) {
-            throw new ErrorNegocio(MSG_MEZCLA(section))
-        }
+        // if (await mezclaSecciones(ubicacion, section)) {
+        //     throw new ErrorNegocio(MSG_MEZCLA(section))
+        // }
 
         etiqueta = await generarEtiqueta(codigo)
 
@@ -231,9 +231,9 @@ export const agregarArticulo = async (req: Request, res: Response) => {
         }
  
         // Fila nueva: la ubicación no puede mezclar artículos con y sin sección
-        if (await mezclaSecciones(ubicacion, section)) {
-            return res.status(409).json({ error: MSG_MEZCLA(section) })
-        }
+        // if (await mezclaSecciones(ubicacion, section)) {
+        //     return res.status(409).json({ error: MSG_MEZCLA(section) })
+        // }
  
         // Sin "const": asigna a la variable de fuera para poder borrarla en el catch
         etiqueta = await generarEtiqueta(codigo)
@@ -345,17 +345,17 @@ export const actualizarArticulo = async (req: Request, res: Response) => {
         }
  
         // Si cambia ubicación o sección, la ubicación final no puede mezclar modos
-        const ubicacionFinal: string = data.ubicacion ?? fila.ubicacion
-        const sectionFinal: string | null = cambiaSection ? nuevaSection : fila.section
-        const cambiaUbicacion = ubicacionFinal !== fila.ubicacion
-        const cambiaSeccionReal = sectionFinal !== fila.section
+        // const ubicacionFinal: string = data.ubicacion ?? fila.ubicacion
+        // const sectionFinal: string | null = cambiaSection ? nuevaSection : fila.section
+        // const cambiaUbicacion = ubicacionFinal !== fila.ubicacion
+        // const cambiaSeccionReal = sectionFinal !== fila.section
  
-        if (
-            (cambiaUbicacion || cambiaSeccionReal) &&
-            await mezclaSecciones(ubicacionFinal, sectionFinal, Number(id))
-        ) {
-            return res.status(409).json({ error: MSG_MEZCLA(sectionFinal) })
-        }
+        // if (
+        //     (cambiaUbicacion || cambiaSeccionReal) &&
+        //     await mezclaSecciones(ubicacionFinal, sectionFinal, Number(id))
+        // ) {
+        //     return res.status(409).json({ error: MSG_MEZCLA(sectionFinal) })
+        // }
  
         // Si cambia el código hay que generar una etiqueta nueva
         const cambiaCodigo = !!data.codigo && data.codigo !== fila.codigo
