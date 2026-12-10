@@ -24,6 +24,7 @@ export const DB_PORT = process.env.DB_PORT_MINI_PC
 
 // Contenido
 export const DB_TABLE_STOCK = process.env.DB_TABLE_STOCK;
+export const DB_TABLE_UBICACIONES = process.env.DB_TABLE_UBICACIONES;
 
 // Admin
 export const DB_TABLE_USUARIOS = process.env.DB_TABLE_USUARIOS;

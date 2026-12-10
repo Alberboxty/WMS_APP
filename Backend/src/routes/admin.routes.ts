@@ -6,8 +6,8 @@ import { authorizePermission } from "../middlewares/permissions.middleware"
 //Routes
 
 //__contenido
-// import servidoresRoutes from "./servidores.routes"
-// import newsRoutes from "./news.routes"
+import almacenRoutes from "./almacen.routes"
+import ubicacionesRoutes from "./ubicaciones.routes"
 
 //__gestion
 import usuariosRoutes from "./usuarios.routes"
@@ -16,7 +16,7 @@ import rolesRoutes from "./roles.routes"
 import rolePermissionsRoutes from "./rolePermissions.routes"
 import routesPermissionsRoutes from "./routesPermissions.routes"
 
-import almacenRoutes from "./almacen.routes"
+
 
 //import { PERMISSIONS  } from "../config/permissions"
 
@@ -26,10 +26,10 @@ const router = express.Router()
 //router.use(verifyToken)
 
 //contenido
-// router.use("/servidores", authorizePermission(), servidoresRoutes)
 // router.use("/noticias", authorizePermission(), newsRoutes)
 
 router.use("/almacen", almacenRoutes)
+router.use("/ubicaciones", ubicacionesRoutes)
 
 //gestion
 router.use("/usuarios", authorizePermission(), usuariosRoutes)
