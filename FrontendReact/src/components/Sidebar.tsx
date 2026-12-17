@@ -67,7 +67,18 @@ function Sidebar () {
         <aside>
             <nav>
                 <ul className="nav-user">
-                    <Link to="/inventario"><li><i className="pi pi-check-square"></i><p>Inventario</p></li></Link>
+                    <Link to="/ubicaciones">
+                        <li>
+                            <i className="pi pi-check-square"></i>
+                            <p>Ubicaciones</p>
+                        </li>
+                    </Link>
+                    <Link to="/inventario">
+                        <li>
+                            <i className="pi pi-check-square"></i>
+                            <p>Inventario</p>
+                        </li>
+                    </Link>
                     <div className='excelFunctions'>
 
                         <div className='excelButtons'>

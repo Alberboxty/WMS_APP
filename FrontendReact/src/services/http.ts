@@ -10,9 +10,12 @@ http.interceptors.response.use(
   error => {
     const mensaje = axios.isAxiosError(error)
       ? error.response?.data?.error
+        ?? error.response?.data?.errors?.[0]?.msg
       : undefined
 
     // Se rechaza con un Error normal que lleva el mensaje del backend
-    return Promise.reject(new Error(mensaje ?? 'Error de conexión'))
+    return Promise.reject(
+      new Error(mensaje ?? 'Error de conexión')
+    )
   }
 )

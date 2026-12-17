@@ -24,6 +24,7 @@ export const router = createBrowserRouter(
           { path: '/auth/forgotten', lazy: lazyPage(() => import('@/pages/Auth/ForgottenPass')) },
           { path: '/auth/recovery/:token', lazy: lazyPage(() => import('@/pages/Auth/RecoveryAuth')) },
           { path: '/inventario', lazy: lazyPage(() => import('@/pages/Inventory.tsx')) },
+          { path: '/ubicaciones', lazy: lazyPage(() => import('@/pages/Ubicaciones')) },
           // { path: '/inventario/:id', lazy: lazyPage(() => import('@/pages/Inventory/InventoryDetail')) },
         ]
     }
