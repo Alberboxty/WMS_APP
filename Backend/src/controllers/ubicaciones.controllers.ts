@@ -3,6 +3,8 @@ import { pool } from "../db"
 import { RowDataPacket, ResultSetHeader } from "mysql2"
 import { DB_TABLE_UBICACIONES } from "../config"
 
+import { generarEtiqueta, eliminarEtiqueta } from '../middlewares/generarEtiqueta'
+
 const ubicacionColumns = [
     'id',           // 0
     'codigo',       // 1
@@ -11,7 +13,8 @@ const ubicacionColumns = [
     'llena',        // 4
     'activa',       // 5
     'created_at',   // 6
-    'updated_at'    // 7
+    'updated_at',    // 7
+    'etiqueta'      // 8
 ]
 
 const selectColumns = ubicacionColumns.join(", ")
@@ -67,23 +70,33 @@ export const agregarUbicacion = async (req: Request, res: Response) => {
         activa = true
     } = req.body ?? {}
 
+    let etiqueta: string | null = null
+
+    let insertado = false
+
     try {
+        etiqueta = await generarEtiqueta(codigo, 'ubicaciones')
+
         const [result] = await pool.query<ResultSetHeader>(
             `INSERT INTO ${DB_TABLE_UBICACIONES} (
                 ${ubicacionColumns[1]},
                 ${ubicacionColumns[2]},
                 ${ubicacionColumns[3]},
                 ${ubicacionColumns[4]},
-                ${ubicacionColumns[5]}
-            ) VALUES (?, ?, ?, ?, ?)`,
+                ${ubicacionColumns[5]},
+                ${ubicacionColumns[8]}
+            ) VALUES (?, ?, ?, ?, ?, ?)`,
             [
                 codigo,
                 section,
                 descripcion,
                 llena,
-                activa
+                activa,
+                etiqueta
             ]
         )
+
+        insertado = true
 
         const [rows] = await pool.query<RowDataPacket[]>(
             `SELECT ${selectColumns}
@@ -103,6 +116,9 @@ export const agregarUbicacion = async (req: Request, res: Response) => {
         return res.status(201).json(formatear(fila))
 
     } catch (error) {
+        if (!insertado) {
+            await eliminarEtiqueta(etiqueta).catch(console.error)
+        }
         if ((error as { code?: string }).code === 'ER_DUP_ENTRY') {
             return res.status(409).json({
                 error: 'La ubicación ya existe'
@@ -127,16 +143,46 @@ export const actualizarUbicacion = async (req: Request, res: Response) => {
         llena,
         activa
     } = req.body ?? {}
-
+    let nuevaEtiqueta: string | null = null
+    let actualizado = false
     try {
-        await pool.query<ResultSetHeader>(
+        
+
+        const [actual] = await pool.query<RowDataPacket[]>(
+            `SELECT
+                ${ubicacionColumns[1]},
+                ${ubicacionColumns[8]}
+             FROM ${DB_TABLE_UBICACIONES}
+             WHERE ${ubicacionColumns[0]} = ?`,
+            [id]
+        )
+
+        const ubicacionActual = actual[0]
+
+        if (!ubicacionActual) {
+            return res.status(404).json({
+                error: 'Ubicación no encontrada'
+            })
+        }
+
+        const cambiaCodigo = codigo !== ubicacionActual.codigo
+
+        if (cambiaCodigo || !ubicacionActual.etiqueta) {
+            nuevaEtiqueta = await generarEtiqueta(
+                codigo,
+                'ubicaciones'
+            )
+        }
+
+         const [result] = await pool.query<ResultSetHeader>(
             `UPDATE ${DB_TABLE_UBICACIONES}
              SET
                 ${ubicacionColumns[1]} = ?,
                 ${ubicacionColumns[2]} = ?,
                 ${ubicacionColumns[3]} = ?,
                 ${ubicacionColumns[4]} = ?,
-                ${ubicacionColumns[5]} = ?
+                ${ubicacionColumns[5]} = ?,
+                ${ubicacionColumns[8]} = COALESCE(?, ${ubicacionColumns[8]})
              WHERE ${ubicacionColumns[0]} = ?`,
             [
                 codigo,
@@ -144,9 +190,26 @@ export const actualizarUbicacion = async (req: Request, res: Response) => {
                 descripcion,
                 llena,
                 activa,
+                nuevaEtiqueta,
                 id
             ]
         )
+
+        if (result.affectedRows === 0) {
+            await eliminarEtiqueta(nuevaEtiqueta).catch(console.error)
+
+            return res.status(404).json({
+                error: 'Ubicación no encontrada'
+            })
+        }
+
+        actualizado = true
+
+        if (nuevaEtiqueta) {
+            await eliminarEtiqueta(
+                ubicacionActual.etiqueta
+            ).catch(console.error)
+        }
 
         const [rows] = await pool.query<RowDataPacket[]>(
             `SELECT ${selectColumns}
@@ -166,6 +229,9 @@ export const actualizarUbicacion = async (req: Request, res: Response) => {
         return res.status(200).json(formatear(fila))
 
     } catch (error) {
+        if (!actualizado) {
+            await eliminarEtiqueta(nuevaEtiqueta).catch(console.error)
+        }
         if ((error as { code?: string }).code === 'ER_DUP_ENTRY') {
             return res.status(409).json({
                 error: 'La ubicación ya existe'
@@ -260,6 +326,21 @@ export const eliminarUbicacion = async (req: Request, res: Response) => {
     const id = Number(req.params.id)
 
     try {
+        const [rows] = await pool.query<RowDataPacket[]>(
+            `SELECT ${ubicacionColumns[8]}
+             FROM ${DB_TABLE_UBICACIONES}
+             WHERE ${ubicacionColumns[0]} = ?`,
+            [id]
+        )
+
+        const fila = rows[0]
+
+        if (!fila) {
+            return res.status(404).json({
+                error: 'Ubicación no encontrada'
+            })
+        }
+
         const [result] = await pool.query<ResultSetHeader>(
             `DELETE FROM ${DB_TABLE_UBICACIONES}
              WHERE ${ubicacionColumns[0]} = ?`,
@@ -271,6 +352,8 @@ export const eliminarUbicacion = async (req: Request, res: Response) => {
                 error: 'Ubicación no encontrada'
             })
         }
+
+        await eliminarEtiqueta(fila.etiqueta).catch(console.error)
 
         return res.status(200).json({
             message: 'Ubicación eliminada correctamente',
