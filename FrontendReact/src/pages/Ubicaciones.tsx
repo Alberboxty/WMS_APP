@@ -20,6 +20,10 @@ function Ubicaciones () {
         guardarUbicacion,
         resetFormulario,
         cambiarCampo,
+
+        formAbiertoUbicaciones,
+        abrirCrearUbicacion,
+        cerrarFormularioUbicaciones,
         
         cambiosPendientes,
         actualizandoEstados,
@@ -29,6 +33,7 @@ function Ubicaciones () {
         cambiarEstado,
         actualizarEstados,
         cancelarCambios,
+        
     } = useUbicaciones()
     return (
         <main>
@@ -41,17 +46,23 @@ function Ubicaciones () {
             >
                 Actualizar
             </button>
+            <button type='button' onClick={abrirCrearUbicacion}> <i className='pi pi-file-plus'></i></button>
 
-            <UbicacionesForm
-                formulario={formulario}
-                errorFormulario={errorFormulario}
-                guardando={guardando}
-                modoFormulario={modoFormulario}
-                cambiarCampo={cambiarCampo}
-                guardarUbicacion={guardarUbicacion} 
-                resetFormulario={resetFormulario}
+            {formAbiertoUbicaciones && (
+                <UbicacionesForm
+                    formulario={formulario}
+                    errorFormulario={errorFormulario}
+                    guardando={guardando}
+                    modoFormulario={modoFormulario}
+                    cambiarCampo={cambiarCampo}
+                    guardarUbicacion={guardarUbicacion} 
+                    resetFormulario={resetFormulario}
+                    cerrarFormularioUbicaciones={cerrarFormularioUbicaciones}
 
-            />
+                />
+            )}
+
+            
 
             {loading && <p>Cargando ubicaciones...</p>}
 

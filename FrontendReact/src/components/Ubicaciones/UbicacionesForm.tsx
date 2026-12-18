@@ -21,6 +21,7 @@ interface Props {
 
     guardarUbicacion: () => Promise<void>
     resetFormulario: () => void
+    cerrarFormularioUbicaciones: () => void
 }
 
 
@@ -31,7 +32,9 @@ export default function UbicacionesForm({
     errorFormulario,
     cambiarCampo,
     guardarUbicacion,
-    resetFormulario
+    resetFormulario,
+    cerrarFormularioUbicaciones
+    
 }: Props) {
 
     const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
@@ -41,12 +44,20 @@ export default function UbicacionesForm({
 
     return (
         <section className='formulario'>
-            <h2>
-                {modoFormulario === 'crear'
-                    ? 'Crear ubicación'
-                    : 'Editar ubicación'}
-            </h2>
             <form onSubmit={handleSubmit}>
+
+                <div className='closeIcon'>
+                    <i className='pi pi-times' onClick={cerrarFormularioUbicaciones}></i>
+                </div>
+
+                <div className='title'>
+                    <h2>
+                        {modoFormulario === 'crear'
+                            ? 'Crear ubicación'
+                            : 'Editar ubicación'}
+                    </h2>
+
+                </div>
                 <div className='field'>
                     <label htmlFor="codigo">Código</label>
 

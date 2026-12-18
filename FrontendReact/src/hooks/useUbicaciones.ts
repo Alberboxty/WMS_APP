@@ -33,6 +33,8 @@ export const useUbicaciones = () => {
         FORMULARIO_INICIAL
     )
 
+    const [formAbiertoUbicaciones, setFormAbierto] = useState<boolean>(false)
+
     const [modoFormulario, setModoFormulario] = useState<ModoFormulario>('crear')
     const [idSeleccionado, setIdSeleccionado] = useState<number | null>(null)
 
@@ -86,6 +88,11 @@ export const useUbicaciones = () => {
         setErrorFormulario(null)
     }
 
+    const abrirCrearUbicacion = () => {
+        resetFormulario()
+        setFormAbierto(true)
+    }
+
     const editarUbicacion = (ubicacion: Ubicacion) => {
         if (guardando) return
 
@@ -100,6 +107,11 @@ export const useUbicaciones = () => {
             llena: ubicacion.llena,
             activa: ubicacion.activa
         })
+    }
+
+    const cerrarFormularioUbicaciones = () => {
+        resetFormulario()
+        setFormAbierto(false)
     }
 
     // Crear o actualizar ubicación
@@ -260,6 +272,10 @@ export const useUbicaciones = () => {
         idSeleccionado,
         guardando,
         errorFormulario,
+
+        formAbiertoUbicaciones,
+        abrirCrearUbicacion,
+        cerrarFormularioUbicaciones,
 
         cambiarCampo,
         resetFormulario,
