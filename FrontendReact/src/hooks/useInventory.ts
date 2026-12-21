@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect} from 'react'
 
 import type { 
     Stock, 
@@ -227,6 +227,8 @@ export const useInventario = () => {
             setImportando(false)
         }
     }
+
+   
 
     return {
         inventario,

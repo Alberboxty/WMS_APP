@@ -35,7 +35,10 @@ function Inventario () {
     const { 
         inventarioFiltrado, 
         busqueda,
-        setBusqueda
+        setBusqueda,
+        soloRepetidos,
+        alternarRepetidos,
+        totalRepetidos
     } = useInventarioFiltros(inventario)
 
     if (loading && inventario.length === 0) {
@@ -66,6 +69,7 @@ function Inventario () {
                     
                 
             )}
+            
 
             <section className='dataStorage'>
                 <article>
@@ -82,6 +86,9 @@ function Inventario () {
                 <InventoryFilters
                     busqueda={busqueda} 
                     onChange={setBusqueda}
+                    soloRepetidos={soloRepetidos}
+                    alternarRepetidos={alternarRepetidos}
+                    totalRepetidos={totalRepetidos}
                 />
                 <button type='button' onClick={abrirCrear}> <i className='pi pi-file-plus'></i></button>
             </section>
@@ -93,6 +100,7 @@ function Inventario () {
                 inventario={inventarioFiltrado}
                 onEditar={abrirEditar}
                 onBorrar={borrarArticulo}
+                onSeleccionar={setBusqueda}
             />
 
             <p>Tabla de ubicaciones disponibles</p>

@@ -8,16 +8,17 @@ interface InventoryArticlesProps {
     inventario: Stock[]
     onEditar: (articulo: Stock) => void
     onBorrar: (articulo: Stock) => void
+    onSeleccionar: (codigo: string) => void
 }
 
-const InventoryArticles = ({ inventario, onEditar, onBorrar }: InventoryArticlesProps) => {
+const InventoryArticles = ({ inventario, onEditar, onBorrar, onSeleccionar }: InventoryArticlesProps) => {
     return (
         <section className="inventoryArticles">
             {inventario.length > 0 ? (
                 inventario.map(articulo => (
                     <article key={articulo.id}>
 
-                        <h2>{articulo.codigo}</h2>
+                        <h2 onClick={() => onSeleccionar(articulo.codigo)}>{articulo.codigo}</h2>
                         <hr />
                         <div className='ubicacion'>
                             <p><b>Ubicación:</b> {articulo.ubicacion}</p>
